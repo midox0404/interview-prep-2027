@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hamidoullah Latrache — Interview Prep System 2027</title>
+<style>
+  :root {
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --surface-soft: #F1F5F9;
+    --ink: #0F172A;
+    --muted: #475569;
+    --brand: #134E4A;
+    --accent: #0F766E;
+    --accent-soft: #CCFBF1;
+    --warn: #B45309;
+    --warn-soft: #FEF3C7;
+    --danger: #B91C1C;
+    --danger-soft: #FEE2E2;
+    --border: #E2E8F0;
+    --serif: Georgia, Cambria, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand-block h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: -0.01em;
+  }
+
+  .brand-block p {
+    margin: 2px 0 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--brand);
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--surface-soft);
+  }
+
+  .lang-btn {
+    border: 0;
+    background: transparent;
+    padding: 8px 14px;
+    min-height: 40px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .lang-btn.active {
+    background: var(--brand);
+    color: #FFFFFF;
+  }
+
+  .nav-tabs {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-top: 1px solid var(--border);
+  }
+
+  .tab-btn {
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    padding: 12px 14px;
+    min-height: 46px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .tab-btn.active {
+    color: var(--brand);
+    border-bottom-color: var(--brand);
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 18px 48px;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    color: var(--brand);
+    margin: 0 0 6px;
+  }
+
+  .section-sub {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 9px 14px;
+    min-height: 42px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .chip.active {
+    background: var(--brand);
+    color: #FFFFFF;
+    border-color: var(--brand);
+  }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 10px 16px;
+    min-height: 44px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--brand);
+    color: #FFFFFF;
+    border-color: var(--brand);
+  }
+
+  .btn-accent {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
+  }
+
+  .btn-warn {
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-color: #FCD34D;
+  }
+
+  .btn-good {
+    background: var(--accent-soft);
+    color: var(--brand);
+    border-color: #5EEAD4;
+  }
+
+  .pitch-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  @media (max-width: 820px) {
+    .pitch-grid { grid-template-columns: 1fr; }
+  }
+
+  .timer-box {
+    text-align: center;
+    padding: 20px 16px;
+  }
+
+  .timer-display {
+    font-variant-numeric: tabular-nums;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 8px 0;
+  }
+
+  .timer-display.wrap { color: var(--warn); }
+  .timer-display.over { color: var(--danger); }
+
+  .timer-status {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .script-body {
+    font-family: var(--serif);
+    font-size: 1.04rem;
+    line-height: 1.68;
+    color: var(--ink);
+    white-space: pre-line;
+  }
+
+  .cue-list {
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  .cue-list li {
+    margin-bottom: 10px;
+    font-size: 0.98rem;
+  }
+
+  /* STAR Cards */
+  .star-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .star-title {
+    font-family: var(--serif);
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 0;
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--surface-soft);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  .star-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  @media (max-width: 720px) {
+    .star-grid { grid-template-columns: 1fr; }
+  }
+
+  .star-cell {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+  }
+
+  .star-letter {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .star-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .conf-stars {
+    display: inline-flex;
+    gap: 4px;
+  }
+
+  .conf-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 6px;
+    width: 36px;
+    height: 36px;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--muted);
+  }
+
+  .conf-btn.active {
+    background: var(--brand);
+    color: #FFFFFF;
+    border-color: var(--brand);
+  }
+
+  textarea, input[type="text"] {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: var(--sans);
+    font-size: 0.94rem;
+    color: var(--ink);
+    background: var(--surface);
+  }
+
+  textarea { min-height: 78px; resize: vertical; }
+
+  /* Flashcard */
+  .flash-stage {
+    border: 2px solid var(--brand);
+    border-radius: 12px;
+    background: var(--surface);
+    padding: 26px 24px;
+    min-height: 290px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .flash-q {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 10px 0 14px;
+  }
+
+  .flash-answer-block {
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    margin-top: 10px;
+  }
+
+  .flash-meta {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .flash-model {
+    font-family: var(--serif);
+    font-size: 1.02rem;
+    line-height: 1.62;
+    background: var(--bg);
+    border-left: 4px solid var(--accent);
+    padding: 12px 14px;
+    border-radius: 4px;
+    margin: 10px 0;
+  }
+
+  .flash-trap {
+    font-size: 0.88rem;
+    background: var(--warn-soft);
+    color: var(--warn);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+
+  /* Mock Simulator */
+  .rubric-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 14px 0;
+  }
+
+  @media (max-width: 700px) {
+    .rubric-row { grid-template-columns: 1fr; }
+  }
+
+  .rubric-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: var(--bg);
+  }
+
+  .rubric-box label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    background: var(--surface);
+  }
+
+  .check-item input {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--brand);
+  }
+
+  .check-item.done {
+    background: var(--surface-soft);
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  .q-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  @media (max-width: 760px) {
+    .q-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-block">
+      <h1>Hamidoullah Latrache — Interview Prep 2027</h1>
+      <p id="subtitle-text">Système bilingue · 5 parcours CV · Mercedes-Benz SAV, Marjane, UIS</p>
+    </div>
+    <div class="top-controls">
+      <span class="stat-pill" id="mastery-pill">0 / 31 maîtrisées</span>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" id="btn-lang-fr" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn" id="btn-lang-en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </div>
+  <nav class="nav-tabs" aria-label="Modules">
+    <button class="tab-btn active" data-tab="pitch" onclick="setTab('pitch')" id="tab-pitch">1. Pitch 2 min</button>
+    <button class="tab-btn" data-tab="star" onclick="setTab('star')" id="tab-star">2. Banque STAR (7)</button>
+    <button class="tab-btn" data-tab="flash" onclick="setTab('flash')" id="tab-flash">3. Flashcards (31)</button>
+    <button class="tab-btn" data-tab="mock" onclick="setTab('mock')" id="tab-mock">4. Simulation</button>
+    <button class="tab-btn" data-tab="closing" onclick="setTab('closing')" id="tab-closing">5. Questions & Checklist</button>
+  </nav>
+</header>
+
+<main class="container">
+  <!-- PANEL 1: PITCH STUDIO -->
+  <section class="panel active" id="panel-pitch">
+    <div class="card">
+      <h2 class="section-title" id="pitch-heading">Pitch de présentation (2 minutes)</h2>
+      <p class="section-sub" id="pitch-sub">Choisis la version alignée avec le CV envoyé et entraîne-toi avec le minuteur.</p>
+      <div class="pill-row" id="pitch-track-pills"></div>
+      <div class="pill-row">
+        <button class="chip active" id="mode-script" onclick="setPitchMode('script')">Script complet</button>
+        <button class="chip" id="mode-cues" onclick="setPitchMode('cues')">Points clés (naturel)</button>
+      </div>
+    </div>
+
+    <div class="pitch-grid">
+      <div class="card timer-box">
+        <div id="timer-target-label" style="font-size:0.85rem;color:var(--muted);font-weight:600;">Cible : 2 min 00</div>
+        <div class="timer-display" id="pitch-timer">02:00</div>
+        <div class="timer-status" id="pitch-timer-status">Prêt</div>
+        <div class="btn-row" style="margin-bottom:10px;">
+          <button class="btn btn-primary" onclick="togglePitchTimer()" id="btn-timer-start">Démarrer</button>
+          <button class="btn" onclick="resetPitchTimer()" id="btn-timer-reset">Réinitialiser</button>
+        </div>
+        <div class="btn-row">
+          <button class="chip" onclick="setTimerPreset(90)">1:30</button>
+          <button class="chip active" onclick="setTimerPreset(120)">2:00</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:0.86rem;font-weight:700;color:var(--accent);margin-bottom:10px;" id="pitch-target-roles"></div>
+        <div id="pitch-content"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 2: STAR STORY BANK -->
+  <section class="panel" id="panel-star">
+    <div class="card">
+      <h2 class="section-title" id="star-heading">Banque d'histoires STAR (7 récits vérifiés)</h2>
+      <p class="section-sub" id="star-sub">Filtre par parcours CV, note ta confiance (1–5) et garde tes notes personnelles (sauvegardées sur ton appareil).</p>
+      <div class="pill-row" id="star-filter-pills"></div>
+    </div>
+    <div id="star-list"></div>
+  </section>
+
+  <!-- PANEL 3: FLASHCARDS -->
+  <section class="panel" id="panel-flash">
+    <div class="card">
+      <h2 class="section-title" id="flash-heading">Flashcards Questions / Réponses (31 cartes)</h2>
+      <p class="section-sub" id="flash-sub">Clique sur la carte pour révéler ce que le recruteur teste, la réponse modèle et les pièges à éviter.</p>
+      <div class="pill-row" id="flash-cat-pills"></div>
+      <div class="btn-row" style="justify-content:flex-start;">
+        <button class="chip" id="btn-unmastered-only" onclick="toggleUnmastered()">À revoir uniquement</button>
+        <button class="btn" onclick="shuffleCards()" id="btn-shuffle">Mélanger</button>
+      </div>
+    </div>
+
+    <div class="flash-stage" id="flash-card-box"></div>
+
+    <div class="btn-row" style="margin-top:14px;justify-content:space-between;">
+      <button class="btn" onclick="prevCard()" id="btn-prev-card">← Précédent</button>
+      <div class="btn-row">
+        <button class="btn btn-warn" onclick="markCard(false)" id="btn-review-card">À revoir</button>
+        <button class="btn btn-good" onclick="markCard(true)" id="btn-master-card">Maîtrisée ✓</button>
+      </div>
+      <button class="btn" onclick="nextCard()" id="btn-next-card">Suivant →</button>
+    </div>
+  </section>
+
+  <!-- PANEL 4: MOCK SIMULATOR -->
+  <section class="panel" id="panel-mock">
+    <div class="card">
+      <h2 class="section-title" id="mock-heading">Simulateur d'entretien (5 questions chronométrées)</h2>
+      <p class="section-sub" id="mock-sub">Lance une session de 5 questions, réponds à voix haute ou par écrit en 90 secondes, puis évalue-toi avec la grille /10.</p>
+      <div class="pill-row" id="mock-track-pills"></div>
+      <button class="btn btn-primary" onclick="startMock()" id="btn-start-mock">Lancer une simulation (5 questions)</button>
+    </div>
+
+    <div id="mock-stage"></div>
+    <div class="card" id="mock-history-box" style="display:none;"></div>
+  </section>
+
+  <!-- PANEL 5: CLOSING QUESTIONS & CHECKLIST -->
+  <section class="panel" id="panel-closing">
+    <div class="card">
+      <h2 class="section-title" id="brief-heading">Brief rapide du prochain entretien</h2>
+      <p class="section-sub" id="brief-sub">Prépare ton prochain appel en 2 minutes (sauvegardé localement).</p>
+      <div class="q-grid">
+        <div>
+          <label for="brief-company" style="font-size:0.84rem;font-weight:600;" id="lbl-company">Entreprise & Poste</label>
+          <input type="text" id="brief-company" oninput="saveBrief()" placeholder="Ex : BMCE Capital — Stage PFE Organisation & Qualité" />
+        </div>
+        <div>
+          <label for="brief-cv" style="font-size:0.84rem;font-weight:600;" id="lbl-cv">Version de CV envoyée</label>
+          <input type="text" id="brief-cv" oninput="saveBrief()" placeholder="Ex : 04_CV_Consulting_Strategie_PMO_FR" />
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <label for="brief-angles" style="font-size:0.84rem;font-weight:600;" id="lbl-angles">3 arguments clés & réponse à la lacune principale</label>
+        <textarea id="brief-angles" oninput="saveBrief()" placeholder="Ex : 1) +1M lignes Mercedes/BYD, 2) Marjane +15% process, 3) Transfert Power Pivot -> Access/BO"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title" id="check-heading">Checklist 15 minutes avant l'entretien</h2>
+      <div id="checklist-items"></div>
+      <button class="btn" onclick="resetChecklist()" style="margin-top:8px;" id="btn-reset-check">Décocher tout</button>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title" id="closing-heading">12 questions stratégiques à poser au recruteur</h2>
+      <div class="q-grid" id="closing-grid"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const DATA = {"pitches": [{"id": "general", "name": {"fr": "01 · Général / Polyvalent", "en": "01 · General / Polyvalent"}, "target": {"fr": "Graduate Programs, Postes hybrides, Bras droit", "en": "Graduate Programs, Hybrid Roles, Chief of Staff"}, "script": {"fr": "Bonjour, je m'appelle Hamidoullah Latrache, étudiant en Master 2 MBA Marketing & Business Administration à la FSJES de Fès. Mon profil se situe à l'intersection entre l'analyse de données commerciales et l'exécution opérationnelle terrain.\n\nLors de mon stage récent au département Service Après-Vente (SAV) de Mercedes-Benz Maroc (Auto-Nejma et BYD), j'ai traité et nettoyé sous Excel plus d'un million de lignes brutes extraites sur 2024, 2025 et 2026 pour construire des tableaux de bord dynamiques sous Power Query, Power Pivot et Power BI sur 5 concessions, réduisant de 25% le délai de reporting direction. À partir de ces données, j'ai contribué au nouveau budget stratégique de maintenance SAV, modélisé 4 formules tarifaires de contrats de service, lancé le programme Retention Wheel et piloté 6 campagnes CRM WhatsApp Business (22% de réponse sur +500 VIP) ainsi que 12 briefs créatifs avec l'agence Multi-Com.\n\nAuparavant, chez Marjane Group, j'ai suivi 8 KPIs hebdomadaires sur 3 hypermarchés pilotes et réduit de 15% le temps de reporting interne, après une première expérience chez Universal Industrial Steel sur l'audit de 40 dossiers RH et le suivi de +80 candidatures.\n\nDisponible dès janvier 2027 pour un stage PFE de 6 mois, je souhaite mettre cette double compétence analytique et terrain au service de vos projets à fort impact.", "en": "Hello, I'm Hamidoullah Latrache, a Master 2 MBA candidate in Marketing & Business Administration at FSJES Fès. My profile sits at the intersection of commercial data analytics and hands-on operational execution.\n\nDuring my recent internship in the After-Sales (SAV) department at Mercedes-Benz Morocco (Auto-Nejma and BYD), I cleaned and processed over 1 million raw Excel rows extracted from 2024, 2025, and 2026 to build dynamic Power Query, Power Pivot, and Power BI dashboards across 5 dealerships, cutting executive reporting turnaround by 25%. Using these insights, I contributed to the new SAV strategic maintenance budget, modeled 4 aftersales service contract tiers, helped launch the Retention Wheel loyalty program, and executed 6 WhatsApp Business CRM campaigns (22% response rate on 500+ VIPs) alongside 12 briefs with the Multi-Com agency.\n\nPreviously, at Marjane Group, I tracked 8 weekly store KPIs across 3 pilot hypermarkets and improved reporting efficiency by 15%, following an earlier HR and coordination internship at Universal Industrial Steel.\n\nAvailable from January 2027 for a 6-month graduation internship, I'm excited to bring this mix of analytical rigor and field execution to your team."}, "cues": {"fr": ["Accroche : M2 MBA FSJES Fès — pont entre Data commerciale & Exécution terrain", "Preuve 1 (Mercedes-Benz SAV) : +1M lignes brutes (2024–2026, Mercedes & BYD) -> Power Query/Pivot/BI (-25% délai reporting, 5 concessions)", "Preuve 2 (Business & Marketing SAV) : Nouveau budget stratégique maintenance, 4 packs SAV, programme Retention Wheel, CRM WhatsApp 22%, agence Multi-Com (12 briefs)", "Preuve 3 (Marjane & UIS) : 8 KPIs sur 3 hypermarchés (+15% efficacité) + audit 40 dossiers & +80 candidatures", "Clôture : Disponible Janvier 2027 (PFE 6 mois) — orienté résultats mesurables"], "en": ["Hook: M2 MBA FSJES Fès — bridging commercial analytics and field execution", "Proof 1 (Mercedes-Benz SAV): 1M+ raw rows (2024–2026, Mercedes & BYD) -> Power Query/Pivot/BI (-25% reporting time, 5 branches)", "Proof 2 (SAV Business & Marketing): Strategic maintenance budget, 4 service packs, Retention Wheel launch, 22% WhatsApp CRM, Multi-Com agency (12 briefs)", "Proof 3 (Marjane & UIS): 8 store KPIs across 3 hypermarkets (+15% efficiency) + 40 HR files & 80+ candidates", "Close: Available January 2027 (6-month PFE) — ready to drive measurable impact"]}}, {"id": "marketing", "name": {"fr": "02 · Marketing & CRM", "en": "02 · Marketing & CRM"}, "target": {"fr": "Brand Activation, Chef de produit, CRM, Trade Marketing", "en": "Brand Activation, Product, CRM, Trade Marketing"}, "script": {"fr": "Bonjour, je suis Hamidoullah Latrache, en Master 2 MBA Marketing & Business Administration à la FSJES de Fès. Ce qui me caractérise en marketing, c'est de ne jamais séparer la créativité de la mesure du ROI.\n\nAu sein du département SAV de Mercedes-Benz Maroc (Auto-Nejma et BYD), j'ai participé au lancement du programme de fidélisation Retention Wheel, piloté 12 briefs créatifs et PLV avec l'agence Multi-Com dans le strict respect des chartes Mercedes-Benz et BYD, et déployé 6 activations commerciales. Sur le volet CRM direct, j'ai conçu et segmenté 6 campagnes WhatsApp Business via 1Confirmed auprès de +500 clients VIP, atteignant 22% de taux de réponse contre environ 4% en emailing classique. Pour fiabiliser ce ciblage et relier chaque campagne à la marge réelle, j'ai nettoyé +1 million de lignes de données 2024–2026 sous Excel et monté des tableaux de bord sous Power Query, Power Pivot et Power BI.\n\nChez Marjane Group, j'ai complété cette approche par le terrain GMS : animations POS, respect des planogrammes et suivi de 8 KPIs sur 3 hypermarchés pilotes.\n\nJe suis disponible dès janvier 2027 pour un stage PFE de 6 mois afin d'accélérer vos campagnes d'activation et de rétention.", "en": "Hello, I'm Hamidoullah Latrache, a Master 2 MBA candidate in Marketing & Business Administration at FSJES Fès. My approach to marketing connects brand execution directly with measurable ROI.\n\nIn the After-Sales (SAV) department at Mercedes-Benz Morocco (Auto-Nejma and BYD), I helped launch the Retention Wheel loyalty program, managed 12 creative and POS briefs with the Multi-Com agency under strict Mercedes-Benz and BYD brand guidelines, and rolled out 6 commercial activations. On the CRM side, I built and segmented 6 WhatsApp Business campaigns (1Confirmed) for 500+ VIP clients, reaching a 22% response rate vs ~4% for email. To back that targeting with clean data, I processed 1M+ raw 2024–2026 rows in Excel and built Power BI dashboards linking campaigns to average basket size and margin.\n\nAt Marjane Group, I also executed in-store POS merchandising and tracked 8 shelf and commercial KPIs across 3 pilot hypermarkets.\n\nAvailable January 2027 for a 6-month PFE, I'd love to bring this blend of brand, CRM, and data discipline to your marketing team."}, "cues": {"fr": ["Accroche : Marketing qui relie exécution marque & ROI chiffré", "Brand & Agence : 12 briefs créatifs/PLV avec Multi-Com (chartes Mercedes & BYD) + 6 activations", "CRM & Rétention : Programme Retention Wheel + 6 campagnes WhatsApp 1Confirmed (+500 VIP, 22% réponse vs 4%)", "Data Marketing : +1M lignes nettoyées (2024–2026) -> dashboards Power BI / Power Pivot (panier moyen & marge)", "Terrain Retail : Marjane POS merchandising & planogrammes sur 3 hypermarchés"], "en": ["Hook: Marketing connecting brand execution with measurable ROI", "Brand & Agency: 12 creative/POS briefs with Multi-Com (Mercedes & BYD guidelines) + 6 activations", "CRM & Retention: Retention Wheel program + 6 WhatsApp 1Confirmed campaigns (500+ VIPs, 22% vs 4%)", "Marketing Data: 1M+ rows cleaned (2024–2026) -> Power BI / Power Pivot dashboards (basket & margin)", "Retail Field: Marjane POS merchandising & planograms across 3 hypermarkets"]}}, {"id": "performance", "name": {"fr": "03 · Business Performance", "en": "03 · Business Performance"}, "target": {"fr": "Performance Commerciale, Contrôle de Gestion, Pricing / RGM", "en": "Business Performance, Commercial Control, Pricing / RGM"}, "script": {"fr": "Bonjour, je m'appelle Hamidoullah Latrache, étudiant en Master 2 MBA Marketing & Business Administration à la FSJES de Fès, orienté performance commerciale, contrôle de gestion et pricing.\n\nChez Mercedes-Benz Maroc, au sein du département SAV (Service Après-Vente), j'ai travaillé directement sur la rentabilité multi-sites (5 concessions, marques Mercedes-Benz et BYD). J'ai d'abord consolidé et nettoyé plus d'un million de lignes brutes extraites sur 2024, 2025 et 2026 pour automatiser le suivi du CA, des coûts, du panier moyen et de la marge brute sous Power Pivot (DAX) et Power BI (-25% de délai de reporting). À partir de cette base fiable, j'ai contribué à l'élaboration du nouveau budget stratégique de maintenance SAV et modélisé 4 grilles tarifaires de contrats et packs d'entretien selon les coûts réels, dégageant 3 leviers directs de marge.\n\nChez Marjane Group, j'ai suivi 8 KPIs financiers et magasin (démarque, ruptures, rotation des stocks) sur 3 hypermarchés pilotes et réduit de 15% le temps de reporting interne.\n\nDisponible dès janvier 2027 pour un stage PFE de 6 mois, je veux contribuer au pilotage de votre croissance rentable.", "en": "Hello, I'm Hamidoullah Latrache, a Master 2 MBA candidate in Marketing & Business Administration at FSJES Fès, focused on commercial performance, controlling, and pricing.\n\nIn the After-Sales (SAV) department at Mercedes-Benz Morocco (covering Mercedes-Benz and BYD across 5 dealerships), I worked directly on multi-site profitability. I consolidated 1M+ raw 2024–2026 rows in Excel and built automated Power Pivot (DAX) and Power BI dashboards tracking revenue, costs, average basket, and gross margin, cutting executive reporting turnaround by 25%. Using those insights, I contributed to the new SAV strategic maintenance budget and benchmarked 4 service contract and maintenance pack pricing tiers against real costs, identifying 3 actionable margin levers.\n\nEarlier at Marjane Group, I monitored 8 weekly store KPIs (shrinkage, stockouts, rotation) across 3 hypermarkets and cut manual reporting time by 15%.\n\nAvailable January 2027 for a 6-month internship, I'm ready to help steer your margin and commercial KPIs."}, "cues": {"fr": ["Accroche : M2 MBA FSJES Fès — pilotage rentabilité, budget & pricing", "Budget & Marges : Nouveau budget stratégique maintenance SAV + 3 leviers de marge (CA/coûts/panier moyen)", "Pricing : Modélisation & benchmark de 4 formules contrats/packs entretien SAV", "Fiabilisation Data : +1M lignes 2024–2026 (Mercedes & BYD) -> Power Pivot DAX / Power BI (-25% délai)", "Retail KPIs : Marjane 8 KPIs (démarque, ruptures, rotation) sur 3 sites (-15% temps)"], "en": ["Hook: M2 MBA FSJES Fès — steering profitability, budgeting & pricing", "Budget & Margins: New SAV strategic maintenance budget + 3 margin levers (revenue/costs/basket)", "Pricing: Modeling & benchmarking 4 aftersales service contract & maintenance pack tiers", "Data Backbone: 1M+ rows 2024–2026 (Mercedes & BYD) -> Power Pivot DAX / Power BI (-25% turnaround)", "Retail KPIs: Marjane 8 store KPIs (shrinkage, stockouts, rotation) across 3 stores (-15% time)"]}}, {"id": "consulting", "name": {"fr": "04 · Consulting & PMO", "en": "04 · Consulting & PMO"}, "target": {"fr": "Conseil, Stratégie, Organisation, PMO, Transformation", "en": "Consulting, Strategy, Organization, PMO, Transformation"}, "script": {"fr": "Bonjour, je m'appelle Hamidoullah Latrache, étudiant en Master 2 MBA Marketing & Business Administration à la FSJES de Fès. Mon atout principal est de transformer des environnements complexes et fragmentés en processus mesurables et décisionnels.\n\nAu département SAV de Mercedes-Benz Maroc, j'ai structuré un référentiel unique à partir de +1 million de lignes brutes hétérogènes (extractions 2024–2026 pour Mercedes-Benz et BYD sur 5 concessions), automatisé le reporting exécutif sous Power BI et Power Pivot (-25% de délai), et contribué au cadrage du nouveau budget stratégique de maintenance SAV avec 3 recommandations de marge et 4 offres modélisées. Sur le plan PMO, j'ai coordonné le lancement du programme Retention Wheel ainsi que 12 projets avec l'agence Multi-Com et 6 activations.\n\nAuparavant, chez Marjane Group, j'ai diagnostiqué les flux de reporting terrain sur 3 hypermarchés et standardisé 8 KPIs clés (+15% d'efficacité), après avoir audité 40 dossiers et aligné managers et stratégie chez Universal Industrial Steel.\n\nDisponible dès janvier 2027 pour un PFE de 6 mois, je souhaite accompagner vos missions de stratégie, d'organisation et de PMO.", "en": "Hello, I'm Hamidoullah Latrache, a Master 2 MBA candidate in Marketing & Business Administration at FSJES Fès. My strength lies in turning fragmented data and operational workflows into clear, decision-ready processes.\n\nIn Mercedes-Benz Morocco's After-Sales (SAV) department, I structured a single source of truth from 1M+ heterogeneous raw rows (2024–2026 extractions for Mercedes-Benz and BYD across 5 dealerships), cut executive reporting turnaround by 25% via Power BI and Power Pivot, and helped frame the new SAV strategic maintenance budget with 3 margin recommendations and 4 service offer models. On the PMO side, I coordinated the launch of the Retention Wheel program alongside 12 projects with the Multi-Com agency and 6 commercial activations.\n\nAt Marjane Group, I diagnosed store reporting workflows across 3 hypermarkets and standardized 8 core KPIs (+15% efficiency), following an earlier ops-to-strategy coordination role at Universal Industrial Steel.\n\nAvailable January 2027 for a 6-month internship, I'm eager to support your strategy, organization, and PMO engagements."}, "cues": {"fr": ["Positionnement : Structuration analytique, optimisation de processus & pilotage PMO", "Cadrage & Référentiel : +1M lignes hétérogènes (2024–2026 Mercedes/BYD, 5 sites) -> -25% délai direction", "Stratégie & Recommandations : Nouveau budget stratégique SAV + benchmark 4 offres -> 3 leviers de marge", "PMO Transverse : Lancement Retention Wheel + 12 projets agence Multi-Com + 6 activations", "Audit & Standardisation : Marjane 8 KPIs (+15% efficacité) + UIS audit 40 dossiers & interface stratégie"], "en": ["Positioning: Structured problem-solving, process optimization & PMO governance", "Repository & Framing: 1M+ heterogeneous rows (2024–2026 Mercedes/BYD, 5 sites) -> -25% exec reporting", "Strategy & Recommendations: SAV strategic budget + 4-offer benchmark -> 3 margin levers", "Cross-Functional PMO: Retention Wheel rollout + 12 Multi-Com agency projects + 6 activations", "Audit & Standardization: Marjane 8 KPIs (+15% efficiency) + UIS 40-file audit & strategy liaison"]}}, {"id": "analyst", "name": {"fr": "05 · Business Analyst", "en": "05 · Business Analyst"}, "target": {"fr": "Business Analyst, Data Analyst, BI & Reporting", "en": "Business Analyst, Data Analyst, BI & Reporting"}, "script": {"fr": "Bonjour, je m'appelle Hamidoullah Latrache, étudiant en Master 2 MBA Marketing & Business Administration à la FSJES de Fès, spécialisé en Business Analysis et Business Intelligence.\n\nLors de mon stage au département SAV de Mercedes-Benz Maroc (Auto-Nejma et BYD), j'ai géré le cycle complet de la donnée sur 5 concessions : extraction multi-annuelle 2024, 2025 et 2026, nettoyage et dédoublonnage de plus d'un million de lignes brutes sous Excel, automatisation ETL via Power Query, puis modélisation relationnelle en étoile sous Power Pivot (DAX) et Power BI. Ces dashboards ont réduit de 25% le temps de reporting direction et servi de socle quantitatif au nouveau budget stratégique de maintenance SAV, à l'optimisation de 4 grilles tarifaires et à la mesure du ROI des campagnes CRM WhatsApp (22% de réponse) et du programme Retention Wheel.\n\nChez Marjane Group, j'ai automatisé les reportings Excel de 8 KPIs magasin et diagnostiqué les écarts d'inventaire (-15% temps de traitement), après avoir structuré le suivi statistique du funnel de recrutement (+80 candidatures) chez Universal Industrial Steel.\n\nDisponible dès janvier 2027 pour un stage PFE de 6 mois, je suis prêt à transformer vos données brutes en décisions actionnables.", "en": "Hello, I'm Hamidoullah Latrache, a Master 2 MBA candidate in Marketing & Business Administration at FSJES Fès, specializing in Business Analysis and BI.\n\nDuring my internship in Mercedes-Benz Morocco's After-Sales (SAV) department (covering Mercedes-Benz and BYD), I owned the full data pipeline across 5 dealerships: multi-year 2024–2026 extractions, cleaning and deduplicating 1M+ raw Excel rows, automating ETL workflows in Power Query, and engineering a relational star-schema model in Power Pivot (DAX) and Power BI. Those dashboards cut executive reporting turnaround by 25% and powered the new SAV strategic maintenance budget, 4 service pricing models, and ROI attribution for WhatsApp CRM (22% response) and the Retention Wheel program.\n\nPreviously, at Marjane Group, I automated Excel templates for 8 store KPIs and diagnosed inventory variances (-15% processing time), after building statistical funnel tracking for 80+ candidates at Universal Industrial Steel.\n\nAvailable January 2027 for a 6-month internship, I'm ready to turn your raw data into clear business decisions."}, "cues": {"fr": ["Accroche : Cycle complet de la donnée — de la donnée brute au tableau de bord décisionnel", "ETL & Data Quality : +1M lignes brutes (2024–2026 Mercedes & BYD), nettoyage Excel + automatisation Power Query", "Modélisation & BI : Schéma en étoile Power Pivot (DAX) + Power BI (5 sites, -25% délai reporting)", "Impact Décisionnel : Budget stratégique maintenance SAV, 4 modèles pricing, attribution ROI CRM 22% & Retention Wheel", "Expériences Data complémentaires : Marjane écarts d'inventaire (-15% temps) + UIS funnel statistique & audit 40 dossiers"], "en": ["Hook: End-to-end data lifecycle — from raw extracts to executive dashboards", "ETL & Data Quality: 1M+ raw rows (2024–2026 Mercedes & BYD), Excel cleaning + Power Query automation", "Modeling & BI: Star-schema Power Pivot (DAX) + Power BI (5 branches, -25% turnaround)", "Decision Impact: SAV strategic maintenance budget, 4 pricing tiers, 22% CRM ROI & Retention Wheel tracking", "Supporting Analytics: Marjane inventory variances (-15% time) + UIS recruitment funnel & 40-record HR audit"]}}], "stars": [{"id": "star-etl", "title": {"fr": "1. Mercedes-Benz SAV — Pipeline +1M lignes & Dashboards 2024–2026", "en": "1. Mercedes-Benz SAV — 1M+ Raw Rows ETL & 2024–2026 Dashboards"}, "tracks": ["01", "03", "04", "05"], "tags": ["Excel", "Power Query", "Power Pivot DAX", "Power BI", "Mercedes & BYD"], "s": {"fr": "Au département SAV de Mercedes-Benz Maroc (Auto-Nejma / BYD), les données commerciales 2024, 2025 et 2026 étaient réparties sur plusieurs extractions lourdes et hétérogènes couvrant 5 concessions.", "en": "In Mercedes-Benz Morocco's After-Sales (SAV) department, 2024–2026 commercial data for Mercedes-Benz and BYD was scattered across heavy, inconsistent exports spanning 5 dealerships."}, "t": {"fr": "Fiabiliser ces historiques massifs et automatiser le reporting mensuel du chiffre d'affaires, des coûts, du panier moyen et de la marge brute pour la direction.", "en": "Consolidate these multi-year histories into a reliable dataset and automate monthly branch reporting on revenue, costs, basket size, and gross margin."}, "a": {"fr": "Nettoyé et dédoublonné +1M de lignes brutes sous Excel, industrialisé les transformations sous Power Query (M), puis construit un modèle relationnel en étoile sous Power Pivot (DAX) connecté à des dashboards Power BI/TCD.", "en": "Cleaned and deduplicated 1M+ raw Excel rows, automated repeatable ETL steps in Power Query, and engineered a star-schema Power Pivot (DAX) data model feeding dynamic Power BI/PivotTable dashboards."}, "r": {"fr": "Réduction de 25% du délai de production des reportings direction, suppression des écarts de consolidation et identification de 3 leviers directs de marge.", "en": "Cut executive reporting turnaround by 25%, eliminated cross-file discrepancies, and isolated 3 actionable margin-improvement levers."}, "followup": {"fr": "Question piège : Comment avez-vous géré +1M de lignes dans Excel sans le faire planter ?", "en": "Likely follow-up: How did you process 1M+ rows in Excel without hitting row limits or crashes?"}}, {"id": "star-budget", "title": {"fr": "2. Mercedes-Benz SAV — Nouveau Budget Stratégique & Pricing SAV", "en": "2. Mercedes-Benz SAV — New Strategic Maintenance Budget & Pricing"}, "tracks": ["01", "03", "04", "05"], "tags": ["Budget SAV", "Pricing", "Marge brute", "Benchmark"], "s": {"fr": "Le département SAV préparait son nouveau budget stratégique de maintenance et devait optimiser la rentabilité de ses offres d'entretien après-vente.", "en": "The SAV department was preparing its new strategic maintenance budget and needed to sharpen the profitability of its aftersales service offers."}, "t": {"fr": "Exploiter les données historiques nettoyées pour éclairer les arbitrages budgétaires et évaluer 4 formules tarifaires de contrats de service.", "en": "Use consolidated historical data to support strategic maintenance budget assumptions and evaluate 4 aftersales service contract pricing tiers."}, "a": {"fr": "Décomposé le CA, les coûts réels, le panier moyen et la marge brute par famille de prestation et concession, puis benchmarké 4 formules de contrats et packs d'entretien face au positionnement marché.", "en": "Decomposed revenue, real cost structures, average basket, and gross margin across branches and service lines, then benchmarked 4 service contract & maintenance pack tiers against market positioning."}, "r": {"fr": "Contribution directe au nouveau budget stratégique maintenance SAV et mise en évidence de 3 leviers concrets d'amélioration de la marge tout en préservant l'attractivité client.", "en": "Directly informed the new SAV strategic maintenance budget and surfaced 3 concrete margin-improvement levers while keeping pricing competitive."}, "followup": {"fr": "Question piège : Si le CA monte de 10% mais la marge baisse de 3%, que vérifiez-vous d'abord ?", "en": "Likely follow-up: If revenue grows 10% while gross margin drops 3%, what do you audit first?"}}, {"id": "star-wheel", "title": {"fr": "3. Mercedes-Benz SAV — Lancement du programme Retention Wheel", "en": "3. Mercedes-Benz SAV — Launching the Retention Wheel Program"}, "tracks": ["01", "02", "03", "04"], "tags": ["Retention Wheel", "SAV", "Fidélisation", "PMO"], "s": {"fr": "Le département SAV cherchait à structurer une démarche proactive pour retenir les clients après-vente et augmenter la fréquence de retour atelier.", "en": "The SAV department wanted a structured program to retain aftersales customers and increase repeat workshop visits."}, "t": {"fr": "Participer au lancement opérationnel du programme Retention Wheel en reliant ciblage client, parcours relationnel et suivi d'impact.", "en": "Support the operational launch of the Retention Wheel program by linking customer segmentation, outreach execution, and KPI tracking."}, "a": {"fr": "Contribué au cadrage des segments cibles à partir de la base historique 2024–2026, coordonné les actions de communication et mis en place le suivi des retours et conversions.", "en": "Helped define target customer segments from cleaned 2024–2026 workshop histories, coordinated rollout communications, and tracked customer response and workshop return rates."}, "r": {"fr": "Programme lancé avec un suivi structuré des cohortes SAV, créant un pont concret entre rétention client et chiffre d'affaires récurrent.", "en": "Successfully launched the Retention Wheel framework with measurable cohort tracking, connecting loyalty initiatives to recurring SAV revenue."}, "followup": {"fr": "Question piège : Comment mesurer si le programme Retention Wheel est vraiment rentable ?", "en": "Likely follow-up: How do you prove that a retention program like Retention Wheel actually pays off?"}}, {"id": "star-crm", "title": {"fr": "4. Mercedes-Benz SAV — CRM WhatsApp 22% & Agence Multi-Com", "en": "4. Mercedes-Benz SAV — 22% WhatsApp CRM & Multi-Com Agency"}, "tracks": ["01", "02", "04"], "tags": ["1Confirmed", "WhatsApp CRM", "Multi-Com", "12 Briefs", "Data Viz"], "s": {"fr": "Les campagnes emailing classiques généraient peu d'engagement (~4%) et la coordination des supports marketing Mercedes-Benz et BYD exigeait une forte rigueur de marque.", "en": "Traditional email campaigns saw low engagement (~4%), while Mercedes-Benz and BYD marketing assets required strict brand compliance across agencies."}, "t": {"fr": "Augmenter le taux de réponse sur les clients VIP via un canal direct, tout en produisant les data visualisations et en pilotant les briefs avec l'agence Multi-Com.", "en": "Boost VIP client response rates through direct messaging while producing data visualizations and managing creative briefs with the Multi-Com agency."}, "a": {"fr": "Conçu et segmenté 6 campagnes WhatsApp Business (1Confirmed) auprès de +500 clients VIP avec messages personnalisés, et coordonné 12 briefs créatifs/PLV et 6 activations avec l'agence Multi-Com.", "en": "Built and segmented 6 WhatsApp Business CRM campaigns (1Confirmed) for 500+ VIP clients, and managed 12 creative/POS briefs and 6 activations end-to-end with the Multi-Com agency."}, "r": {"fr": "22% de taux de réponse atteint sur les campagnes WhatsApp VIP (soit >5x l'emailing), 100% des livrables Multi-Com conformes aux chartes et mesure du ROI en dashboard.", "en": "Achieved a 22% VIP response rate (5x email benchmark), delivered all 12 Multi-Com briefs on-brand, and tied campaign ROI into executive dashboards."}, "followup": {"fr": "Question piège : Comment gérez-vous un retard ou un désaccord créatif avec une agence ?", "en": "Likely follow-up: How did you handle tight deadlines or creative revisions with the Multi-Com agency?"}}, {"id": "star-marjane", "title": {"fr": "5. Marjane Group — 8 KPIs Magasin, POS & +15% Efficacité", "en": "5. Marjane Group — 8 Store KPIs, POS Execution & +15% Efficiency"}, "tracks": ["01", "02", "03", "04", "05"], "tags": ["Retail GMS", "8 KPIs", "3 Hypermarchés", "POS"], "s": {"fr": "Sur 3 hypermarchés pilotes à forte cadence opérationnelle, la remontée d'indicateurs entre rayons et direction manquait de standardisation.", "en": "Across 3 high-volume pilot hypermarkets, operational reporting between store departments and management lacked standardized templates."}, "t": {"fr": "Suivre 8 KPIs hebdomadaires (ruptures, démarque, rotation des stocks, planogrammes), coordonner le merchandising POS et fiabiliser les remontées Excel.", "en": "Track 8 weekly store KPIs (stockouts, shrinkage, rotation, planograms), coordinate POS merchandising, and streamline Excel reporting workflows."}, "a": {"fr": "Audité les fichiers existants, standardisé les modèles de suivi Excel pour les chefs de rayon, diagnostiqué les écarts d'inventaire et vérifié la conformité des animations en rayon.", "en": "Audited existing tracking sheets, standardized Excel reporting templates for department managers, diagnosed inventory variances, and verified in-store promotional compliance."}, "r": {"fr": "Gain d'efficacité administrative estimé à 15% sur la préparation des reportings et meilleure réactivité face aux ruptures en linéaire.", "en": "Delivered an estimated 15% administrative efficiency gain and faster floor-level response to out-of-stocks."}, "followup": {"fr": "Question piège : Quelle est votre réaction immédiate face à une rupture de stock critique en rayon ?", "en": "Likely follow-up: What is your step-by-step reaction when a key SKU hits stockout on the shelf?"}}, {"id": "star-uis", "title": {"fr": "6. Universal Industrial Steel — Audit 40 dossiers & Pipeline +80 candidats", "en": "6. Universal Industrial Steel — 40-File Audit & 80+ Candidate Funnel"}, "tracks": ["01", "04", "05"], "tags": ["Audit interne", "Data Quality", "Coordination", "Casablanca"], "s": {"fr": "En phase de croissance industrielle à Casablanca, la base administrative RH et le suivi du recrutement étaient dispersés entre managers opérationnels et direction.", "en": "During industrial growth in Casablanca, employee records and recruitment tracking were fragmented between operational managers and leadership."}, "t": {"fr": "Fiabiliser les dossiers du personnel, structurer le pipeline de recrutement et fluidifier la communication entre terrain et stratégie.", "en": "Audit employee files for compliance, structure recruitment funnel tracking, and act as the liaison between field managers and strategy."}, "a": {"fr": "Audité et digitalisé 40 dossiers collaborateurs, créé des tableaux de bord de suivi statistique sur +80 candidatures et coordonné les plannings d'entretiens finaux.", "en": "Audited and digitized 40 employee records, built statistical funnel dashboards tracking 80+ candidates from screening to final interview, and aligned hiring schedules."}, "r": {"fr": "100% des dossiers mis en conformité documentaire et visibilité claire sur les délais et taux de conversion par étape de recrutement.", "en": "Achieved 100% administrative compliance across the 40 staff files and gave leadership clear funnel conversion visibility."}, "followup": {"fr": "Question piège : Comment cette expérience RH vous aide-t-elle en Business Analysis / Organisation ?", "en": "Likely follow-up: How does an HR coordination internship help in a Business Analysis or PMO role?"}}, {"id": "star-projects", "title": {"fr": "7. Projets Individuels — Plateforme Foot & Croissance PME", "en": "7. Individual Projects — Pitch Booking Platform & Local SMB Growth"}, "tracks": ["01", "02", "03", "04", "05"], "tags": ["Business Model", "UX", "Meta Social", "Entrepreneuriat"], "s": {"fr": "En parallèle de mon cursus, j'ai voulu tester concrètement la conception d'offres digitales et l'acquisition client sur le marché marocain.", "en": "Alongside my studies, I wanted to apply business modeling and digital acquisition principles to real Moroccan market opportunities."}, "t": {"fr": "Concevoir le modèle économique et le parcours UX d'une plateforme de réservation de terrains de football, et accompagner des cafés/PME locaux sur leur visibilité digitale.", "en": "Design the business model and UX flow for a football pitch booking platform, and grow local digital visibility for cafes and SMEs."}, "a": {"fr": "Mené des entretiens besoins utilisateurs, structuré les flux de réservation et de monétisation, et piloté la création de contenu et les comptes Meta pour des commerces locaux.", "en": "Conducted user-needs discovery, mapped UX booking flows and revenue logic, and managed content strategy and Meta channels for local businesses."}, "r": {"fr": "Compétences concrètes en cadrage produit (go-to-market), compréhension des PME et autonomie dans la gestion de projets de zéro.", "en": "Built hands-on product framing, unit economics thinking, and end-to-end digital execution skills."}, "followup": {"fr": "Question piège : Quel a été le plus gros obstacle sur votre projet plateforme ?", "en": "Likely follow-up: What was the toughest assumption or bottleneck in your booking platform project?"}}], "cards": [{"cat": "hr", "q": {"fr": "Pourquoi notre entreprise plutôt qu'un concurrent ?", "en": "Why our company over competitors?"}, "testing": {"fr": "Vérifie si tu as fait tes recherches (actualité, business model, poste exact) et si ta motivation est crédible.", "en": "Tests whether you researched the company's actual business model, market position, and role scope."}, "a": {"fr": "Relie 2 éléments précis de l'entreprise (ex. transformation data/retail, leader sectoriel, projets PFE structurants) à ton propre profil : ton expérience chez Mercedes-Benz SAV (+1M lignes, budget maintenance, Retention Wheel) et Marjane Group montre que tu apportes une valeur immédiate dès le mois 1.", "en": "Connect 2 specific facts about the company (market leadership, data/retail transformation, or specific PFE scope) directly to your proof points: Mercedes-Benz SAV (1M+ rows, maintenance budget, Retention Wheel) and Marjane Group, showing you deliver value from month one."}, "trap": {"fr": "Éviter les phrases creuses : « Vous êtes une grande entreprise leader où je vais beaucoup apprendre ».", "en": "Avoid generic flattery like 'You are a market leader where I can learn a lot.'"}}, {"cat": "hr", "q": {"fr": "Quelle est votre plus grande faiblesse / axe d'amélioration ?", "en": "What is your biggest weakness or area for growth?"}, "testing": {"fr": "Teste ta lucidité, ton honnêteté et ta capacité à progresser sans réciter un faux défaut (« je suis perfectionniste »).", "en": "Tests self-awareness and honesty without cliché humble-brags like 'I'm a perfectionist.'"}, "a": {"fr": "« Au début de mon stage chez Mercedes-Benz, face à une base de +1M de lignes et plusieurs interlocuteurs (SAV, finance, agence Multi-Com), j'avais tendance à vouloir tout analyser en détail avant de partager une première synthèse. J'ai corrigé cela en adoptant la méthode des itérations rapides : livrer une vue 80/20 validée avec le manager avant d'affiner, et je continue aujourd'hui à renforcer mes bases SQL/Python pour compléter mon niveau avancé Power Query/DAX. »", "en": "'Early in my Mercedes-Benz internship, facing 1M+ rows and multiple stakeholders (SAV, finance, Multi-Com agency), I tended to over-analyze every detail before sharing a first draft. I fixed this by delivering a structured 80/20 synthesis early for manager alignment, while actively building SQL skills to complement my Power Query/DAX stack.'"}, "trap": {"fr": "Ne jamais dire « je suis trop perfectionniste » ni citer un défaut éliminatoire pour le poste.", "en": "Never say 'I work too hard' or mention a deal-breaker flaw for the target role."}}, {"cat": "hr", "q": {"fr": "Parlez-moi d'un moment difficile ou d'un désaccord avec un responsable / collègue.", "en": "Tell me about a disagreement or tough situation with a teammate or manager."}, "testing": {"fr": "Évalue ton intelligence émotionnelle, ta posture professionnelle et ta capacité à résoudre par les faits.", "en": "Evaluates emotional intelligence, composure, and fact-based conflict resolution."}, "a": {"fr": "Utilise un exemple concret axé sur les données (ex. écarts de chiffres entre concessions ou priorisation de briefs avec l'agence / les rayons Marjane) : écoute active de l'autre point de vue, vérification objective dans les données brutes, puis proposition d'un compromis aligné sur l'objectif business.", "en": "Use a data-grounded example (e.g., conflicting branch figures or tight Multi-Com/store priorities): listen actively, audit the raw source data objectively together, and align on a practical compromise tied to the business target."}, "trap": {"fr": "Ne jamais critiquer ni blâmer ton ancien tuteur ou collègue.", "en": "Never blame or speak negatively about a former manager or colleague."}}, {"cat": "hr", "q": {"fr": "Où vous voyez-vous dans 3 ans après ce PFE ?", "en": "Where do you see yourself in 3 years after this PFE?"}, "testing": {"fr": "Vérifie la cohérence de ton projet professionnel et ton envie de t'inscrire dans la durée (pré-embauche).", "en": "Checks career coherence and whether you aim for long-term growth (pre-hire potential)."}, "a": {"fr": "« À l'issue de ce PFE, mon objectif est d'évoluer vers un poste de [Business Analyst / Chef de Projet Performance / Brand & CRM Specialist] — idéalement au sein de votre groupe si le stage est concluant — en pilotant des projets complets mêlant structuration data, rentabilité commerciale et impact client. »", "en": "'Following this PFE, I aim to grow into a [Business Analyst / Performance Specialist / CRM & Brand Lead] role—ideally within your team if this internship succeeds—owning projects that connect data modeling, commercial profitability, and customer impact.'"}, "trap": {"fr": "Ne pas dire que tu veux juste « valider ton diplôme » ou partir créer autre chose dans 6 mois.", "en": "Don't say you only need to validate your degree or plan to leave in 6 months."}}, {"cat": "hr", "q": {"fr": "Pourquoi un étudiant en Marketing & Business Administration postule-t-il en Data / Finance / Conseil ?", "en": "Why is a Marketing & MBA student applying for a Data / Finance / Consulting role?"}, "testing": {"fr": "Vérifie la légitimité hybride de ton profil face à des profils ingénieurs ou purement finance.", "en": "Tests the credibility of your hybrid profile against pure engineering or finance candidates."}, "a": {"fr": "« Mon MBA à la FSJES Fès couvre justement le Contrôle Budgétaire, la Business Intelligence et l'Audit Marketing. Surtout, chez Mercedes-Benz Maroc SAV, j'ai prouvé sur le terrain que je sais manipuler +1M de lignes sous Power Query/Power Pivot DAX et construire un budget stratégique de maintenance tout en comprenant les réalités commerciales et clients. »", "en": "'My MBA explicitly combines Budgetary Control, Business Intelligence, and Marketing Audit. More importantly, at Mercedes-Benz SAV I proved hands-on that I can engineer 1M+ rows in Power Query/DAX and contribute to a strategic maintenance budget while understanding commercial and customer realities.'"}, "trap": {"fr": "Ne pas être sur la défensive ; transforme la double casquette business + data en avantage rare.", "en": "Don't be defensive; frame the business + data bridge as a rare differentiator."}}, {"cat": "hr", "q": {"fr": "Quelles sont vos prétentions ou attentes pour ce stage PFE ?", "en": "What are your expectations or compensation expectations for this PFE?"}, "testing": {"fr": "Vérifie ton réalisme sur le marché marocain / international et ta maturité.", "en": "Checks market realism and maturity."}, "a": {"fr": "« Ma priorité numéro un est la richesse du sujet PFE, l'autonomie sur des livrables concrets et l'apprentissage auprès de votre équipe. Concernant la gratification, je m'aligne pleinement sur votre grille interne pour les stagiaires PFE Bac+5. »", "en": "'My top priority is a high-impact PFE scope with real deliverables and strong mentorship. Regarding compensation, I'm aligned with your standard Bac+5 / Master internship policy.'"}, "trap": {"fr": "Ne pas bloquer sur un montant fixe dès le premier entretien RH.", "en": "Avoid anchoring aggressively on a fixed figure in an initial HR screen."}}, {"cat": "ba", "q": {"fr": "Expliquez concrètement la différence entre Power Query et Power Pivot.", "en": "Explain the concrete difference between Power Query and Power Pivot."}, "testing": {"fr": "Question technique éliminatoire : vérifie que tu maîtrises vraiment l'architecture BI et pas juste les mots-clés.", "en": "Core technical filter: verifies you actually understand the BI stack, not just buzzwords."}, "a": {"fr": "« Power Query est le moteur ETL (Extract, Transform, Load) : je l'utilise pour importer plusieurs fichiers bruts (comme nos extractions 2024–2026 Mercedes et BYD), nettoyer les types, supprimer les doublons et fusionner les sources en langage M. Power Pivot est le moteur de modélisation en mémoire (VertiPaq) et de calcul : j'y crée les relations en étoile (tables de faits et de dimensions) et j'écris les mesures DAX (CA, marge brute %, évolution N vs N-1) qui alimentent ensuite les TCD ou Power BI. »", "en": "'Power Query is the ETL engine: I use it to ingest multi-source raw files (like our 2024–2026 Mercedes and BYD extracts), clean types, deduplicate, and merge tables. Power Pivot is the in-memory modeling and calculation engine: I build star-schema relationships (fact and dimension tables) and write DAX measures (revenue, gross margin %, YoY variance) that drive PivotTables or Power BI.'"}, "trap": {"fr": "Ne jamais confondre les deux ou dire que Power Pivot sert à nettoyer des colonnes.", "en": "Never confuse the two or say Power Pivot is for cleaning raw columns."}}, {"cat": "ba", "q": {"fr": "Comment avez-vous nettoyé +1 million de lignes brutes chez Mercedes-Benz et garanti leur intégrité ?", "en": "How did you clean 1M+ raw rows at Mercedes-Benz and guarantee data integrity?"}, "testing": {"fr": "Vérifie ta rigueur méthodologique en Data Quality et la véracité du chiffre +1M.", "en": "Tests your Data Quality rigor and the authenticity of the 1M+ rows metric."}, "a": {"fr": "« Excel grille est limité à 1 048 576 lignes par feuille : j'ai donc connecté les extractions brutes 2024, 2025 et 2026 via Power Query sans tout charger en feuille, appliqué des règles strictes de typage (dates, devises, codes concessions), supprimé les doublons sur les clés d'ordre de réparation/facture, normalisé les libellés Mercedes et BYD, puis effectué des contrôles de réconciliation (somme du CA brut vs bilan comptable SAV par concession) avant chargement dans le modèle Power Pivot. »", "en": "'Since an Excel worksheet caps at 1,048,576 rows, I connected the raw 2024, 2025, and 2026 extracts via Power Query without dumping everything onto a grid, enforced strict data types, deduplicated on invoice/work-order keys, standardized Mercedes and BYD labels, and ran reconciliation checks (total revenue vs SAV branch totals) before loading into Power Pivot.'"}, "trap": {"fr": "Ne pas oublier la limite Excel de 1 048 576 lignes — mentionner Power Query + Data Model prouve ta maîtrise réelle.", "en": "Don't forget Excel's 1,048,576-row grid limit—explaining Power Query + Data Model proves genuine expertise."}}, {"cat": "ba", "q": {"fr": "Qu'est-ce qu'un schéma en étoile (Star Schema) et pourquoi est-il important ?", "en": "What is a Star Schema and why does it matter in BI?"}, "testing": {"fr": "Vérifie ta capacité à modéliser des données proprement plutôt que de faire une seule table plate géante.", "en": "Tests whether you model data properly rather than relying on one giant flat table."}, "a": {"fr": "« Un schéma en étoile sépare une ou plusieurs tables de Faits au centre (les événements chiffrés : ventes, coûts, ordres de réparation, quantités) reliées en un-à-plusieurs (1:*) à des tables de Dimensions autour (Calendrier, Concession, Modèle véhicule, Client, Pack SAV). Cela réduit la taille du modèle, évite les ambiguïtés de filtre et rend les formules DAX beaucoup plus rapides et fiables. »", "en": "'A star schema separates central Fact tables (numerical events: sales, costs, repair orders) linked via one-to-many (1:*) relationships to surrounding Dimension tables (Calendar, Dealership, Vehicle Model, Customer, Service Pack). It cuts model size, avoids filter ambiguity, and makes DAX measures fast and reliable.'"}, "trap": {"fr": "Éviter les relations bidirectionnelles inutiles ou les relations beaucoup-à-plusieurs sans table de pont.", "en": "Avoid recommending unnecessary bi-directional filters or messy many-to-many joins."}}, {"cat": "ba", "q": {"fr": "Quelle est la différence entre une colonne calculée et une mesure DAX ?", "en": "What is the difference between a calculated column and a DAX measure?"}, "testing": {"fr": "Classique des entretiens Power BI / Power Pivot.", "en": "Classic Power BI / Power Pivot technical question."}, "a": {"fr": "« Une colonne calculée est évaluée ligne par ligne lors du rafraîchissement et stockée en RAM (utile pour catégoriser un segment ou une tranche de prix). Une mesure DAX est calculée dynamiquement à la volée selon le contexte de filtre du tableau de bord (ex. Marge Brute % = DIVIDE(SUM(Marge), SUM(CA))). Pour des ratios comme la marge ou le panier moyen sur 5 concessions, il faut toujours utiliser une mesure, jamais la moyenne d'une colonne calculée. »", "en": "'A calculated column is computed row-by-row at refresh and stored in RAM (good for static buckets). A DAX measure is evaluated dynamically at query time based on filter context (e.g., Gross Margin % = DIVIDE(SUM(Margin), SUM(Revenue))). Ratios like margin % or average basket must always be measures.'"}, "trap": {"fr": "Ne jamais faire une moyenne de pourcentages déjà calculés en colonne.", "en": "Never average pre-calculated row-level percentages."}}, {"cat": "ba", "q": {"fr": "XLOOKUP / INDEX-EQUIV vs RECHERCHEV (VLOOKUP) : lequel utilisez-vous et pourquoi ?", "en": "XLOOKUP / INDEX-MATCH vs VLOOKUP: which do you use and why?"}, "testing": {"fr": "Vérifie ton niveau réel sur Excel avancé.", "en": "Checks your true Excel proficiency."}, "a": {"fr": "« J'évite RECHERCHEV car il casse dès qu'on insère une colonne et ne cherche qu'à droite. J'utilise XLOOKUP (RECHERCHEX) ou INDEX/EQUIV pour des recherches bidirectionnelles robustes avec gestion propre des valeurs non trouvées — et dès qu'il y a plusieurs fichiers ou gros volumes (>50k lignes), je bascule sur une fusion Power Query. »", "en": "'I avoid VLOOKUP because column insertions break it and it only looks right. I use XLOOKUP or INDEX/MATCH for flexible lookups with clean error handling—and for multi-file or large datasets, I use Power Query merges instead of formulas.'"}, "trap": {"fr": "Ne pas dire que RECHERCHEV est ton outil principal sur de gros volumes.", "en": "Don't claim VLOOKUP is your go-to for large datasets."}}, {"cat": "ba", "q": {"fr": "Comment concevez-vous un tableau de bord pour une direction générale ?", "en": "How do you design an executive dashboard for senior leadership?"}, "testing": {"fr": "Teste ton sens business et ta capacité de data visualisation (pas juste empiler 15 graphiques).", "en": "Tests business sense and data visualization clarity rather than cluttering 15 charts."}, "a": {"fr": "« Je pars toujours de la décision attendue, pas de la donnée : 4 à 5 KPIs en haut (CA, Marge %, Panier moyen, écart vs Budget), des vues comparatives par entité ou dans le temps (ex. nos 5 concessions Mercedes/BYD sur 2024–2026) pour repérer immédiatement les anomalies, et des filtres simples (année, site, famille). C'est cette clarté qui nous a permis chez Mercedes-Benz de réduire de 25% le délai de reporting et d'alimenter le budget stratégique SAV. »", "en": "'I start from the decision required, not raw columns: 4–5 headline KPIs at the top (Revenue, Margin %, Basket, vs Budget), clear comparisons across branches or time (like our 5 dealerships across 2024–2026) to spot outliers fast, and clean slicers. That clarity helped cut reporting turnaround by 25% and inform the SAV strategic budget.'"}, "trap": {"fr": "Ne jamais montrer un dashboard rempli de camemberts 3D ou sans comparaison vs objectif/N-1.", "en": "Never design dashboards without variance benchmarks (vs target or prior year)."}}, {"cat": "perf", "q": {"fr": "Si notre CA augmente de 10% mais que notre marge brute baisse de 3%, quels sont les 3 premiers indicateurs que vous auditez ?", "en": "If revenue rises 10% while gross margin drops 3%, what are the first 3 indicators you audit?"}, "testing": {"fr": "Cas pratique pur de performance commerciale et contrôle de gestion.", "en": "Classic commercial performance and controlling diagnostic case."}, "a": {"fr": "« 1) Le Mix Produits / Prestations : avons-nous vendu plus de volume sur des offres à faible marge (effet mix) ? 2) L'évolution des Coûts directs / Achats & Main-d'œuvre : nos coûts unitaires ont-ils augmenté sans répercussion tarifaire ? 3) Les Remises et Promotions (Discount rate) : les équipes ou concessions ont-elles acheté du volume en bradant les prix ? J'ai appliqué exactement cette décomposition sur les 5 concessions Mercedes-Benz SAV. »", "en": "'1) Product/Service Mix: did volume shift toward lower-margin items? 2) Direct Cost Inflation (COGS/labor): did unit costs rise faster than prices? 3) Discounting & Promo Depth: did branches trade margin for volume via higher discounts? This is the exact decomposition I ran across Mercedes-Benz SAV's 5 dealerships.'"}, "trap": {"fr": "Ne pas parler de frais généraux/marketing tout de suite : la question porte sur la marge BRUTE (CA - Coûts directs).", "en": "Don't jump to overhead/SG&A first—the question is specifically about GROSS margin."}}, {"cat": "perf", "q": {"fr": "Comment avez-vous contribué au nouveau budget stratégique de maintenance SAV chez Mercedes-Benz ?", "en": "How did you contribute to the new strategic maintenance budget in Mercedes-Benz SAV?"}, "testing": {"fr": "Approfondit ta nouvelle expérience clé ajoutée au CV : vérifie ta vision stratégique + budgétaire.", "en": "Probes your core SAV experience: checks both strategic thinking and budgeting discipline."}, "a": {"fr": "« En m'appuyant sur les historiques nettoyés de 2024, 2025 et 2026 (Mercedes-Benz et BYD), j'ai analysé les tendances de volume d'entrées atelier, la dérive des coûts réels, l'évolution du panier moyen et la marge par famille d'entretien. Cela a permis d'objectiver les hypothèses de croissance réalistes, d'identifier 3 leviers de rentabilité et d'aligner le budget maintenance sur les objectifs des contrats de service et du programme Retention Wheel. »", "en": "'Using cleaned 2024–2026 histories (Mercedes-Benz and BYD), I analyzed workshop visit volume trends, real cost structures, average basket evolution, and margin by maintenance category. That grounded the budget assumptions in real numbers, surfaced 3 profitability levers, and aligned the maintenance budget with service-contract and Retention Wheel targets.'"}, "trap": {"fr": "Ne pas dire « j'ai fait tout le budget seul » : reste exact sur ton rôle de contribution analytique et modélisation.", "en": "Don't overclaim owning the entire corporate budget alone; emphasize your analytical modeling contribution."}}, {"cat": "perf", "q": {"fr": "Comment avez-vous modélisé les 4 formules tarifaires de contrats et packs d'entretien SAV ?", "en": "How did you model the 4 aftersales service contract and maintenance pack pricing tiers?"}, "testing": {"fr": "Teste ta compréhension du pricing (coût + concurrence + valeur client).", "en": "Tests your pricing triangle: cost floor, competitor benchmark, and customer willingness to pay."}, "a": {"fr": "« J'ai croisé 3 dimensions : 1) Le plancher de coûts réels (pièces + main-d'œuvre sur nos données historiques 2024–2026) pour garantir la marge minimale ; 2) Le benchmark concurrentiel sur le marché ; 3) La segmentation client / panier moyen pour structurer 4 paliers progressifs (valeur perçue claire et upsell naturel). »", "en": "'I combined 3 dimensions: 1) Real cost floor (parts + labor from 2024–2026 history) to protect minimum margin; 2) Competitive market benchmarking; 3) Customer segmentation and basket analysis to structure 4 clear progressive tiers with natural upsell logic.'"}, "trap": {"fr": "Ne jamais fixer un prix uniquement au coût + marge sans regarder le marché et la valeur client.", "en": "Never price purely cost-plus without market benchmarking and customer value."}}, {"cat": "perf", "q": {"fr": "Comment calculez-vous et interprétez-vous le panier moyen ?", "en": "How do you calculate and interpret average basket size?"}, "testing": {"fr": "Vérifie que tu sais relier l'indicateur à des leviers business concrets.", "en": "Checks whether you can tie a basic KPI to concrete commercial levers."}, "a": {"fr": "« Panier moyen = Chiffre d'affaires total / Nombre de transactions (ou factures / ordres de réparation). Mais son intérêt vient de sa décomposition : Prix moyen par article × Nombre d'articles par panier. Un panier moyen qui stagne peut cacher un client qui achète des prestations plus chères mais moins de lignes complémentaires — d'où l'importance des packs d'entretien SAV pour augmenter le nombre de lignes vendues. »", "en": "'Average basket = Total Revenue / Number of Transactions. Its real diagnostic value comes from decomposing it into Average Unit Price × Items per Basket. A flat basket can mask rising prices paired with fewer add-ons—which is why bundled maintenance packs are key to growing items per ticket.'"}, "trap": {"fr": "Donner juste la formule CA / Transactions sans expliquer comment l'actionner.", "en": "Giving only the formula without explaining how to act on it."}}, {"cat": "perf", "q": {"fr": "Quels étaient les 8 KPIs suivis chez Marjane et comment gériez-vous la démarque ?", "en": "What were the 8 KPIs at Marjane and how did you handle shrinkage?"}, "testing": {"fr": "Vérifie la réalité terrain de ton stage Marjane.", "en": "Verifies real retail operations knowledge from your Marjane internship."}, "a": {"fr": "« Sur 3 hypermarchés pilotes, je suivais hebdomadairement le taux de rupture, la démarque (connue/inconnue), la rotation des stocks, la conformité aux planogrammes, l'exécution POS, le CA rayon, les écarts d'inventaire et les délais de remontée. Face aux écarts d'inventaire/démarque, je croisais les données de réception, de casse et de vente pour isoler les références critiques avec les chefs de rayon. »", "en": "'Across 3 pilot hypermarkets, I tracked weekly stockout rate, shrinkage, stock rotation, planogram compliance, POS execution, department turnover, inventory variances, and reporting turnaround. For shrinkage/variances, I cross-checked receiving, spoilage/breakage, and POS sales with department managers to isolate critical SKUs.'"}, "trap": {"fr": "Ne pas inventer des chiffres de CA confidentiels de Marjane.", "en": "Never invent confidential Marjane revenue numbers."}}, {"cat": "perf", "q": {"fr": "Comment arbitrer entre croissance du chiffre d'affaires (volume) et protection de la marge ?", "en": "How do you balance revenue growth (volume) vs margin protection?"}, "testing": {"fr": "Question de maturité commerciale / RGM.", "en": "Tests commercial and Revenue Growth Management maturity."}, "a": {"fr": "« Tout dépend du rôle stratégique de l'offre : on peut accepter une marge plus fine sur des produits d'appel ou d'entrée de gamme pour générer du trafic atelier/magasin (acquisition), à condition de compenser par du cross-sell et des packs premium à forte marge — c'est précisément la logique du Retention Wheel et des 4 paliers SAV. »", "en": "'It depends on the offer's portfolio role: thinner margins on entry traffic-drivers make sense only if they feed cross-sell and higher-margin premium bundles—exactly the logic behind Retention Wheel retention and tiered SAV packs.'"}, "trap": {"fr": "Répondre de manière binaire (« toujours la marge » ou « toujours le volume »).", "en": "Giving a rigid binary answer without portfolio/lifecycle nuance."}}, {"cat": "mkt", "q": {"fr": "Comment avez-vous piloté le programme Retention Wheel chez Mercedes-Benz SAV ?", "en": "How did you help launch the Retention Wheel program at Mercedes-Benz SAV?"}, "testing": {"fr": "Explore ton projet phare Marketing/Rétention.", "en": "Explores your flagship retention marketing project."}, "a": {"fr": "« L'objectif du Retention Wheel est d'éviter la perte de clients après la période de garantie ou entre deux entretiens. En exploitant nos historiques 2024–2026 nettoyés, j'ai aidé à structurer les points de contact et segments clés selon l'âge véhicule et le dernier passage, puis relié ces actions aux campagnes WhatsApp Business (22% de réponse) et au suivi des retours atelier. »", "en": "'Retention Wheel prevents aftersales churn between maintenance cycles or post-warranty. Using our cleaned 2024–2026 histories, I helped structure customer touchpoints and segments by vehicle age and last visit, then connected those triggers to targeted WhatsApp campaigns (22% response) and workshop return tracking.'"}, "trap": {"fr": "Parler uniquement d'idées théoriques sans mentionner la segmentation data derrière.", "en": "Talking only about abstract loyalty ideas without mentioning the data segmentation behind it."}}, {"cat": "mkt", "q": {"fr": "Pourquoi WhatsApp Business (1Confirmed) a-t-il atteint 22% de réponse vs 4% en email ?", "en": "Why did WhatsApp Business (1Confirmed) reach a 22% response rate vs 4% for email?"}, "testing": {"fr": "Vérifie ta compréhension du marketing direct et de la psychologie client au Maroc.", "en": "Tests understanding of direct CRM and customer behavior in Morocco."}, "a": {"fr": "« Trois raisons : 1) Le canal lui-même — au Maroc, WhatsApp a un taux d'ouverture quasi immédiat sur une cible VIP, sans filtre spam ; 2) La segmentation préalable sur notre base nettoyée (+500 clients VIP pertinents, pas d'envoi de masse aveugle) ; 3) Un message court, personnalisé et orienté action (prise de RDV / offre SAV ciblée). »", "en": "'Three reasons: 1) Channel immediacy—in Morocco, WhatsApp has near-instant open rates without spam-folder loss; 2) Pre-campaign segmentation on cleaned data (500+ qualified VIPs, not generic blasts); 3) Concise, personalized messages with a clear booking/offer CTA.'"}, "trap": {"fr": "Dire que WhatsApp marche tout seul : insiste sur le ciblage data et la qualité du message.", "en": "Don't credit the tool alone—highlight data segmentation and copy quality."}}, {"cat": "mkt", "q": {"fr": "Comment briefez-vous et pilotez-vous une agence créative comme Multi-Com sur 12 projets ?", "en": "How do you brief and manage a creative agency like Multi-Com across 12 projects?"}, "testing": {"fr": "Vérifie ta rigueur en marketing opérationnel et gestion de prestataires.", "en": "Tests operational marketing rigor and vendor management."}, "a": {"fr": "« Un bon brief évite 80% des allers-retours : je précisais systématiquement l'objectif commercial, la cible, le message unique, les contraintes techniques (formats PLV/digital), les délais et les éléments stricts des chartes Mercedes-Benz et BYD. Je centralisais ensuite les retours internes en une validation unique claire pour tenir le planning des 6 activations. »", "en": "'A sharp brief prevents 80% of rework: I always specified the commercial objective, target audience, single key message, exact POS/digital specs, deadlines, and strict Mercedes-Benz and BYD brand guidelines, then consolidated internal feedback into one clear review round.'"}, "trap": {"fr": "Dire simplement « je leur envoyais ce que je voulais par message ».", "en": "Saying you just sent informal requests without structured creative briefs."}}, {"cat": "mkt", "q": {"fr": "Comment comparez-vous le ROI d'une animation en magasin (GMS) vs une campagne CRM directe ?", "en": "How do you compare the ROI of an in-store POS activation vs a direct CRM campaign?"}, "testing": {"fr": "Relie ton expérience Marjane (retail) et Mercedes-Benz (CRM).", "en": "Connects your Marjane retail and Mercedes-Benz CRM experiences."}, "a": {"fr": "« Le CRM direct (comme WhatsApp 1Confirmed) offre une attribution quasi individuelle (taux de réponse 22%, RDV généré, panier moyen du segment vs groupe témoin). L'animation GMS en magasin (Marjane) mesure un uplift global sur les ventes du rayon pendant la période vs historique (N-1), la rotation des stocks et l'écoulement promo, face au coût PLV/animation. »", "en": "'Direct CRM (like WhatsApp 1Confirmed) allows near 1-to-1 attribution (22% response, booked visits, segment basket vs control). In-store POS activations (Marjane) are measured by category sales uplift vs baseline/prior year, stock rotation speed, and promo sell-through against POS/staffing costs.'"}, "trap": {"fr": "Oublier la notion de groupe témoin ou de baseline historique.", "en": "Forgetting baseline / control-group comparison."}}, {"cat": "mkt", "q": {"fr": "Comment réagissez-vous si un chef de rayon ou un concessionnaire n'applique pas le planogramme ou la PLV ?", "en": "How do you handle a store manager or branch not following the planogram or POS guidelines?"}, "testing": {"fr": "Teste ton sens du terrain et ta diplomatie opérationnelle.", "en": "Tests field execution diplomacy and persuasiveness."}, "a": {"fr": "« D'abord comprendre la contrainte terrain (manque de stock, espace réduit, priorité promo locale). Ensuite montrer concrètement avec les chiffres de rotation ou d'impact client pourquoi la norme centrale protège leur propre performance, et co-construire l'ajustement pratique sur place. »", "en": "'First understand the floor constraint (stockout, shelf space, local priority). Then use rotation or traffic data to show how the central standard helps their own KPIs, and agree on a practical fix on the spot.'"}, "trap": {"fr": "Adopter une posture autoritaire « c'est la règle du siège » sans écoute terrain.", "en": "Acting rigid ('HQ says so') without understanding local store constraints."}}, {"cat": "consulting", "q": {"fr": "Comment structurez-vous un problème business complexe et flou dès le Jour 1 ?", "en": "How do you structure an ambiguous business problem from Day 1?"}, "testing": {"fr": "Évalue ta pensée structurée (logique MECE / hypothèses).", "en": "Evaluates structured problem-solving (MECE / hypothesis-driven thinking)."}, "a": {"fr": "« 1) Clarifier la question clé et le critère de succès ; 2) Décomposer le problème en branches mutuellement exclusives (ex. pour la rentabilité SAV : Volume × Panier × Marge %, puis par site Mercedes/BYD) ; 3) Formuler 2 ou 3 hypothèses prioritaires ; 4) Valider ou invalider vite par les données réelles avant de formuler les recommandations. »", "en": "'1) Clarify the core question and success metric; 2) Break the problem into MECE drivers (e.g., SAV profit = Visits × Basket × Margin %, segmented by Mercedes/BYD branch); 3) Formulate 2–3 priority hypotheses; 4) Test rapidly against real data before building recommendations.'"}, "trap": {"fr": "Plonger tête baissée dans Excel sans avoir défini les hypothèses ni le périmètre.", "en": "Diving straight into spreadsheets without framing hypotheses first."}}, {"cat": "consulting", "q": {"fr": "Que signifie une démarche d'amélioration continue et comment l'avez-vous appliquée ?", "en": "What does continuous process improvement mean in practice based on your experience?"}, "testing": {"fr": "Idéal pour les postes Organisation / Qualité / PMO (ex. BMCE Capital).", "en": "Key question for Organization / Quality / PMO roles."}, "a": {"fr": "« C'est le cycle Diagnostiquer → Standardiser → Mesurer → Ajuster (PDCA). Chez Marjane, j'ai diagnostiqué les pertes de temps sur les remontées terrain et standardisé les modèles Excel (+15% d'efficacité). Chez Mercedes-Benz, j'ai remplacé des consolidations manuelles dispersées sur 2024–2026 par un pipeline Power Query + Power Pivot automatisé (-25% de délai). »", "en": "'It follows Diagnose → Standardize → Measure → Refine (PDCA). At Marjane, I diagnosed manual store-reporting bottlenecks and standardized Excel templates (+15% efficiency). At Mercedes-Benz, I replaced fragmented manual 2024–2026 consolidations with an automated Power Query + Power Pivot workflow (-25% turnaround).'"}, "trap": {"fr": "Réciter la définition théorique du PDCA sans donner tes deux exemples chiffrés.", "en": "Reciting textbook PDCA theory without grounding it in your two quantified examples."}}, {"cat": "consulting", "q": {"fr": "Comment coordonnez-vous des parties prenantes aux intérêts différents (terrain, direction, agence) ?", "en": "How do you align stakeholders with competing priorities (field teams, leadership, agency)?"}, "testing": {"fr": "Teste ta posture PMO / Chef de projet.", "en": "Tests PMO and stakeholder management maturity."}, "a": {"fr": "« En adaptant le niveau de synthèse et en gardant un référentiel unique : avec la direction SAV, je parle impact budget, marge et délais ; avec l'agence Multi-Com, je donne des briefs clairs et des dates de validation fermes ; avec les équipes terrain (Marjane / UIS), je simplifie les outils de suivi pour que le reporting ne soit pas vécu comme une charge administrative. »", "en": "'By tailoring communication while keeping one shared source of truth: with SAV leadership I focus on budget, margin, and timelines; with the Multi-Com agency I enforce clear briefs and milestone dates; with field teams (Marjane/UIS) I simplify templates so reporting feels useful, not bureaucratic.'"}, "trap": {"fr": "Envoyer le même fichier technique brut à tout le monde.", "en": "Sending the exact same raw technical sheet to executives and field staff."}}, {"cat": "consulting", "q": {"fr": "Comment avez-vous présenté vos résultats de data visualisation à des managers non techniques ?", "en": "How did you present data visualization insights to non-technical managers?"}, "testing": {"fr": "Vérifie ta capacité de synthèse exécutive (storytelling).", "en": "Tests executive synthesis and data storytelling."}, "a": {"fr": "« Je commence toujours par l'insight et l'action (« Voici les 3 leviers de marge identifiés sur nos 5 concessions ») avant de montrer le graphique. J'évite le jargon technique (DAX, Power Query) et j'utilise des visuels épurés comparant clairement 2024, 2025 et 2026 ou Mercedes vs BYD pour déclencher la décision. »", "en": "'I always lead with the takeaway and decision ('Here are the 3 margin levers across our 5 branches') before showing the chart. I skip technical jargon like DAX or M code and use clean 2024–2026 and Mercedes-vs-BYD visual comparisons that make the next step obvious.'"}, "trap": {"fr": "Passer 5 minutes à expliquer comment tu as nettoyé les colonnes au lieu de parler de la décision.", "en": "Spending 5 minutes explaining data cleaning instead of the business takeaway."}}, {"cat": "gaps", "q": {"fr": "Vous n'avez pas encore utilisé SQL, Python ou SAP BusinessObjects / Access en entreprise ?", "en": "You haven't used SQL, Python, or SAP BusinessObjects / Access professionally yet?"}, "testing": {"fr": "Défense sur la principale lacune technique des offres Data/Org.", "en": "Defends the #1 technical gap in Data/Organization postings."}, "a": {"fr": "« Je suis transparent : en entreprise, mon environnement était Microsoft BI (Excel avancé, Power Query, Power Pivot DAX, Power BI). En revanche, j'ai déjà pratiqué exactement la même logique sous-jacente : extraction multi-tables, jointures 1:*, nettoyage sur +1M de lignes et schémas en étoile. Ma montée en compétences sur SQL, Access ou BusinessObjects est donc très rapide dès les deux premières semaines. »", "en": "'To be transparent, my professional stack has been Microsoft BI (Advanced Excel, Power Query, Power Pivot DAX, Power BI). However, I already apply the exact same underlying logic: multi-table joins, star-schema modeling, and 1M+ row ETL. That makes ramping up on SQL, Access, or BusinessObjects very fast within the first two weeks.'"}, "trap": {"fr": "Ne jamais mentir en disant « oui je maîtrise SQL/SAP » si ce n'est pas vrai.", "en": "Never lie and claim mastery of SQL/SAP if you haven't used them professionally."}}, {"cat": "gaps", "q": {"fr": "Pourquoi choisir un étudiant de faculté publique (FSJES Fès) plutôt qu'une grande école de commerce ?", "en": "Why hire a public university MBA candidate (FSJES Fès) over a private business school graduate?"}, "testing": {"fr": "Défense face au critère parfois demandé « école de commerce ».", "en": "Handles prestige/school bias questions with poise."}, "a": {"fr": "« Mon parcours prouve deux choses : une forte autonomie pour aller chercher la compétence technique (Power Query, Power Pivot DAX, Power BI) au-delà du programme académique, et des résultats concrets dans des groupes exigeants comme Mercedes-Benz Maroc et Marjane Group. Ce qui fait la différence en entreprise dès le jour 1, c'est la capacité à livrer un budget stratégique, nettoyer +1M de lignes et tenir une campagne CRM à 22% de réponse. »", "en": "'My track record shows strong self-drive—going beyond coursework to master Power Query, Power Pivot DAX, and Power BI—and proven execution inside demanding groups like Mercedes-Benz Morocco and Marjane. From Day 1, what creates value is delivering a strategic budget, cleaning 1M+ rows, and hitting a 22% CRM response rate.'"}, "trap": {"fr": "Ne pas être gêné ou sur la défensive : laisse tes résultats Mercedes-Benz et Marjane parler.", "en": "Never sound apologetic—let your Mercedes-Benz and Marjane results speak."}}, {"cat": "gaps", "q": {"fr": "Vos stages ont duré 2 à 3 mois ; êtes-vous prêt pour un projet PFE de 6 mois ?", "en": "Your past internships lasted 2–3 months; are you ready for a 6-month PFE?"}, "testing": {"fr": "Vérifie ton endurance et ta capacité à mener un sujet PFE complet avec mémoire.", "en": "Tests endurance and ability to own a full 6-month project + thesis."}, "a": {"fr": "« Justement, en seulement 2 à 3 mois chez Mercedes-Benz Maroc, j'ai réussi à traiter +1M de lignes, livrer les dashboards Power BI, participer au budget SAV, lancer le Retention Wheel et gérer l'agence Multi-Com. Sur 6 mois complets, je pourrai aller encore plus loin : de la phase de diagnostic initial jusqu'au déploiement complet, à la formation des équipes et au suivi des résultats post-lancement. »", "en": "'In just 2–3 months at Mercedes-Benz, I processed 1M+ rows, delivered Power BI dashboards, contributed to the SAV budget, helped launch Retention Wheel, and managed Multi-Com briefs. Over a full 6 months, I can own the entire cycle—from initial diagnosis through rollout, team handover, and post-launch KPI tracking.'"}, "trap": {"fr": "Dire simplement « oui je suis très motivé » sans montrer ce que tu as déjà livré en temps court.", "en": "Simply saying 'Yes, I'm motivated' without citing how much you delivered in 2–3 months."}}, {"cat": "gaps", "q": {"fr": "Quelle est votre expérience concrète en audit ou qualité (SMQ) ?", "en": "What is your concrete experience with audit or quality management?"}, "testing": {"fr": "Utile pour les postes Organisation / Qualité / Contrôle (ex. BMCE Capital).", "en": "Useful for Organization, Quality, or Control roles."}, "a": {"fr": "« En plus de mon module M2 d'Audit & Contrôle Marketing, j'ai pratiqué l'audit opérationnel sur trois volets : audit documentaire et mise en conformité de 40 dossiers RH chez Universal Industrial Steel, audit d'écarts d'inventaire et de conformité planogrammes sur 3 hypermarchés Marjane, et contrôle d'intégrité/réconciliation sur +1M de lignes Mercedes-Benz et BYD. »", "en": "'Alongside my M2 Marketing Audit & Control coursework, I practiced operational auditing across three areas: compliance auditing of 40 HR files at Universal Industrial Steel, inventory variance and planogram compliance audits across 3 Marjane hypermarkets, and data-integrity reconciliation on 1M+ Mercedes-Benz and BYD rows.'"}, "trap": {"fr": "Ne pas inventer une certification ISO 9001 que tu n'as pas.", "en": "Never invent formal ISO 9001 audit experience you don't have."}}], "closing": [{"role": {"fr": "Pour le Manager Opérationnel / Technique", "en": "For the Hiring / Technical Manager"}, "q": {"fr": "Quels seront les 2 ou 3 livrables prioritaires que vous attendez du stagiaire PFE à l'issue des 90 premiers jours ?", "en": "What are the top 2–3 deliverables you expect the PFE intern to own in the first 90 days?"}}, {"role": {"fr": "Pour le Manager Opérationnel / Technique", "en": "For the Hiring / Technical Manager"}, "q": {"fr": "Quel est le plus gros goulot d'étranglement actuel de l'équipe sur les données, le reporting ou l'exécution ?", "en": "What is the team's biggest current bottleneck around data, reporting, or execution?"}}, {"role": {"fr": "Pour le Manager Opérationnel / Technique", "en": "For the Hiring / Technical Manager"}, "q": {"fr": "Quels outils et sources de données utilise l'équipe au quotidien, et quel niveau d'autonomie est attendu ?", "en": "Which data sources and BI tools does the team use daily, and what level of autonomy is expected?"}}, {"role": {"fr": "Pour le Manager Opérationnel / Technique", "en": "For the Hiring / Technical Manager"}, "q": {"fr": "Qu'est-ce qui distingue un très bon stagiaire PFE d'un stagiaire moyen dans votre équipe ?", "en": "What separates a top-performing PFE intern from an average one on your team?"}}, {"role": {"fr": "Pour les Ressources Humaines (RH)", "en": "For HR / Talent Acquisition"}, "q": {"fr": "Comment est structuré l'accompagnement entre le tuteur métier et la rédaction de la problématique de mémoire PFE ?", "en": "How is mentoring structured between the business manager and the PFE thesis topic validation?"}}, {"role": {"fr": "Pour les Ressources Humaines (RH)", "en": "For HR / Talent Acquisition"}, "q": {"fr": "Quelle est la politique du groupe concernant les perspectives de pré-embauche à l'issue d'un PFE réussi ?", "en": "What are the group's pre-hire or graduate conversion prospects following a successful PFE?"}}, {"role": {"fr": "Pour les Ressources Humaines (RH)", "en": "For HR / Talent Acquisition"}, "q": {"fr": "Quelles sont les prochaines étapes du processus de recrutement et le délai estimé de retour ?", "en": "What are the next steps in the interview process and the expected timeline?"}}, {"role": {"fr": "Pour la Direction / Stratégie", "en": "For Senior Leadership / Strategy"}, "q": {"fr": "Quelles sont les priorités stratégiques du département pour 2027 sur lesquelles ce stage PFE vient directement en appui ?", "en": "What are the department's key 2027 strategic priorities that this PFE project directly supports?"}}, {"role": {"fr": "Spécial Marketing & CRM", "en": "Marketing & CRM Focus"}, "q": {"fr": "Comment se répartissent les interactions entre l'équipe interne et les agences partenaires ou réseaux terrain ?", "en": "How is work split between the internal team and partner agencies or field sales networks?"}}, {"role": {"fr": "Spécial Marketing & CRM", "en": "Marketing & CRM Focus"}, "q": {"fr": "Quels KPIs servent aujourd'hui de référence pour juger le succès d'une campagne de rétention ou d'activation ?", "en": "Which KPIs currently serve as the north star for judging retention or activation campaign success?"}}, {"role": {"fr": "Spécial Consulting / Organisation", "en": "Consulting / Organization Focus"}, "q": {"fr": "Le stage inclut-il l'animation d'ateliers avec les équipes métiers dès la phase de diagnostic ?", "en": "Does the internship involve co-facilitating workshops with operational teams during the discovery phase?"}}, {"role": {"fr": "Spécial Business Analyst / Perf", "en": "Business Analyst / Performance Focus"}, "q": {"fr": "La qualité et la consolidation des données sources sont-elles déjà stabilisées, ou est-ce justement une partie du chantier ?", "en": "Is source data quality already stabilized, or is data cleaning/consolidation part of the core PFE mission?"}}], "checklist": [{"id": "c1", "fr": "Relire le CV exact envoyé pour cette offre (01, 02, 03, 04 ou 05) et ses chiffres clés", "en": "Re-read the exact CV version sent for this role (01–05) and its numbers"}, {"id": "c2", "fr": "Identifier 3 infos fraîches sur l'entreprise (actualité, produits/services, concurrents au Maroc)", "en": "Note 3 fresh facts about the company (news, products/services, local competitors)"}, {"id": "c3", "fr": "Répéter à voix haute le Pitch de 2 minutes avec le chrono (cible : 1 min 45 – 2 min)", "en": "Rehearse the 2-minute pitch out loud with the timer (target: 1m45–2m00)"}, {"id": "c4", "fr": "Préparer 2 cartes STAR prioritaires alignées avec l'offre (ex. ETL +1M / Budget SAV / Retention Wheel / Marjane)", "en": "Pick 2 priority STAR stories matched to the role (e.g., 1M+ ETL / SAV Budget / Retention Wheel / Marjane)"}, {"id": "c5", "fr": "Préparer sa défense honnête sur 1 lacune de l'offre (ex. SQL, Python, Access/BO, durée stage)", "en": "Prepare an honest defense for 1 potential gap in the posting (e.g., SQL, Python, Access/BO)"}, {"id": "c6", "fr": "Sélectionner 3 questions intelligentes à poser en fin d'entretien", "en": "Select 3 sharp closing questions to ask at the end"}, {"id": "c7", "fr": "Tester micro, caméra, éclairage, connexion et avoir un bloc-notes + stylo à portée", "en": "Test mic, camera, lighting, internet, and keep a notepad + pen ready"}]};
+
+const UI = {
+  fr: {
+    subtitle: "Système bilingue · 5 parcours CV · Mercedes-Benz SAV, Marjane, UIS",
+    mastered: (n, tot) => `${n} / ${tot} maîtrisées`,
+    tabs: ["1. Pitch 2 min", "2. Banque STAR (7)", "3. Flashcards (31)", "4. Simulation", "5. Questions & Checklist"],
+    pitchHeading: "Pitch de présentation (2 minutes)",
+    pitchSub: "Choisis la version alignée avec le CV envoyé et entraîne-toi avec le minuteur.",
+    modeScript: "Script complet",
+    modeCues: "Points clés (naturel)",
+    timerTarget: (s) => `Cible : ${Math.floor(s/60)} min ${String(s%60).padStart(2,'0')}`,
+    timerReady: "Prêt",
+    timerRunning: "En cours — reste concis",
+    timerWrap: "Dernières 20 s — conclus !",
+    timerOver: "Temps dépassé — synthétise",
+    start: "Démarrer",
+    pause: "Pause",
+    reset: "Réinitialiser",
+    starHeading: "Banque d'histoires STAR (7 récits vérifiés)",
+    starSub: "Filtre par parcours CV, note ta confiance (1–5) et garde tes notes personnelles (sauvegardées sur ton appareil).",
+    allTracks: "Tous les parcours",
+    confidence: "Confiance :",
+    notesPh: "Tes notes perso ou chiffres à retenir...",
+    flashHeading: "Flashcards Questions / Réponses (31 cartes)",
+    flashSub: "Clique sur la carte pour révéler ce que le recruteur teste, la réponse modèle et les pièges à éviter.",
+    cats: { all: "Toutes", hr: "RH & Fit", ba: "Business Analyst & BI", perf: "Perf & Pricing", mkt: "Marketing & CRM", consulting: "Consulting & PMO", gaps: "Défense Lacunes" },
+    unmasteredOnly: "À revoir uniquement",
+    shuffle: "Mélanger",
+    reveal: "Afficher la réponse modèle",
+    hide: "Masquer la réponse",
+    testing: "Ce que le recruteur teste :",
+    trap: "Piège à éviter :",
+    prev: "← Précédent",
+    next: "Suivant →",
+    review: "À revoir",
+    masteredBtn: "Maîtrisée ✓",
+    emptyCards: "Aucune carte restante dans ce filtre.",
+    mockHeading: "Simulateur d'entretien (5 questions chronométrées)",
+    mockSub: "Lance une session de 5 questions, réponds à voix haute ou par écrit en 90 secondes, puis évalue-toi avec la grille /10.",
+    startMock: "Lancer une simulation (5 questions)",
+    mockTracks: { all: "Mix complet", hr: "Entretien RH", ba: "Technique BA & BI", perf: "Perf & Pricing", mkt: "Marketing & CRM", consulting: "Consulting & PMO" },
+    mockQ: (i, t) => `Question ${i} sur ${t}`,
+    mockNotesPh: "Rédige ta réponse en points STAR (Situation, Tâche, Action, Résultat chiffré)...",
+    rubric1: "Pertinence & Business (/4)",
+    rubric2: "Structure STAR & Chiffres (/3)",
+    rubric3: "Clarté & Posture (/3)",
+    nextMock: "Question suivante →",
+    finishMock: "Terminer et enregistrer le score",
+    mockDone: (s) => `Session terminée — Score : ${s} / 10`,
+    historyTitle: "Historique des simulations",
+    briefHeading: "Brief rapide du prochain entretien",
+    briefSub: "Prépare ton prochain appel en 2 minutes (sauvegardé localement).",
+    lblCompany: "Entreprise & Poste",
+    lblCv: "Version de CV envoyée",
+    lblAngles: "3 arguments clés & réponse à la lacune principale",
+    checkHeading: "Checklist 15 minutes avant l'entretien",
+    resetCheck: "Décocher tout",
+    closingHeading: "12 questions stratégiques à poser au recruteur",
+  },
+  en: {
+    subtitle: "Bilingual system · 5 CV tracks · Mercedes-Benz SAV, Marjane, UIS",
+    mastered: (n, tot) => `${n} / ${tot} mastered`,
+    tabs: ["1. 2-Min Pitch", "2. STAR Bank (7)", "3. Flashcards (31)", "4. Mock Round", "5. Questions & Checklist"],
+    pitchHeading: "2-Minute Presentation Pitch",
+    pitchSub: "Pick the track matching the CV you submitted and practice with the live timer.",
+    modeScript: "Full script",
+    modeCues: "Bullet cues (natural)",
+    timerTarget: (s) => `Target: ${Math.floor(s/60)}m ${String(s%60).padStart(2,'0')}s`,
+    timerReady: "Ready",
+    timerRunning: "Speaking — keep it crisp",
+    timerWrap: "Last 20s — wrap up!",
+    timerOver: "Overtime — land your close",
+    start: "Start",
+    pause: "Pause",
+    reset: "Reset",
+    starHeading: "STAR Story Bank (7 Verified Stories)",
+    starSub: "Filter by CV track, rate your confidence (1–5), and keep personal notes (saved locally on your device).",
+    allTracks: "All tracks",
+    confidence: "Confidence:",
+    notesPh: "Personal notes or extra numbers to remember...",
+    flashHeading: "Q&A Flashcards Drill (31 Cards)",
+    flashSub: "Tap the card to reveal what the interviewer is testing, the model executive answer, and traps to avoid.",
+    cats: { all: "All", hr: "HR & Fit", ba: "Business Analyst & BI", perf: "Perf & Pricing", mkt: "Marketing & CRM", consulting: "Consulting & PMO", gaps: "Gap Defense" },
+    unmasteredOnly: "Review only",
+    shuffle: "Shuffle",
+    reveal: "Reveal model answer",
+    hide: "Hide answer",
+    testing: "What the interviewer is testing:",
+    trap: "Trap to avoid:",
+    prev: "← Previous",
+    next: "Next →",
+    review: "Review again",
+    masteredBtn: "Mastered ✓",
+    emptyCards: "No cards left under this filter.",
+    mockHeading: "Mock Interview Simulator (5 Timed Questions)",
+    mockSub: "Run a 5-question round, answer out loud or in notes within 90s, and grade yourself with the /10 STAR rubric.",
+    startMock: "Start 5-question mock round",
+    mockTracks: { all: "Full Mix", hr: "HR Screening", ba: "BA & BI Technical", perf: "Perf & Pricing", mkt: "Marketing & CRM", consulting: "Consulting & PMO" },
+    mockQ: (i, t) => `Question ${i} of ${t}`,
+    mockNotesPh: "Outline your answer using STAR (Situation, Task, Action, Quantified Result)...",
+    rubric1: "Business Acumen (/4)",
+    rubric2: "STAR & Metrics (/3)",
+    rubric3: "Clarity & Poise (/3)",
+    nextMock: "Next question →",
+    finishMock: "Finish & save score",
+    mockDone: (s) => `Session complete — Score: ${s} / 10`,
+    historyTitle: "Past Mock Sessions",
+    briefHeading: "Next Interview Quick Brief",
+    briefSub: "Organize your next call in 2 minutes (saved locally).",
+    lblCompany: "Company & Role",
+    lblCv: "CV Version Submitted",
+    lblAngles: "3 key angles & defense for main gap",
+    checkHeading: "15-Minute Pre-Interview Checklist",
+    resetCheck: "Uncheck all",
+    closingHeading: "12 Smart Closing Questions to Ask",
+  }
+};
+
+const STORE_KEY = "hamidoullah_interview_prep_v1";
+let state = {
+  lang: "fr",
+  tab: "pitch",
+  pitchId: "general",
+  pitchMode: "script",
+  timerPreset: 120,
+  timerLeft: 120,
+  timerRunning: false,
+  starFilter: "all",
+  flashCat: "all",
+  unmasteredOnly: false,
+  cardIdx: 0,
+  cardFlipped: false,
+  mockTrack: "all",
+  mockSession: null,
+  saved: {
+    mastered: {},
+    starConf: {},
+    starNotes: {},
+    checklist: {},
+    brief: { company: "", cv: "", angles: "" },
+    mockHistory: [],
+  }
+};
+
+let timerHandle = null;
+let mockTimerHandle = null;
+
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) state.saved = Object.assign(state.saved, JSON.parse(raw));
+  } catch (e) {}
+}
+
+function saveStore() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(state.saved));
+  } catch (e) {}
+}
+
+function setLang(lang) {
+  state.lang = lang;
+  document.getElementById("btn-lang-fr").classList.toggle("active", lang === "fr");
+  document.getElementById("btn-lang-en").classList.toggle("active", lang === "en");
+  renderAll();
+}
+
+function setTab(tab) {
+  state.tab = tab;
+  document.querySelectorAll(".tab-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.tab === tab);
+  });
+  document.querySelectorAll(".panel").forEach((p) => {
+    p.classList.toggle("active", p.id === `panel-${tab}`);
+  });
+}
+
+function renderTopLabels() {
+  const u = UI[state.lang];
+  document.getElementById("subtitle-text").textContent = u.subtitle;
+  const masteredCount = DATA.cards.filter((_, i) => state.saved.mastered[i]).length;
+  document.getElementById("mastery-pill").textContent = u.mastered(masteredCount, DATA.cards.length);
+  const tabIds = ["pitch", "star", "flash", "mock", "closing"];
+  tabIds.forEach((id, idx) => {
+    document.getElementById(`tab-${id}`).textContent = u.tabs[idx];
+  });
+}
+
+/* --- 1. PITCH --- */
+function setPitchTrack(id) {
+  state.pitchId = id;
+  renderPitch();
+}
+
+function setPitchMode(mode) {
+  state.pitchMode = mode;
+  document.getElementById("mode-script").classList.toggle("active", mode === "script");
+  document.getElementById("mode-cues").classList.toggle("active", mode === "cues");
+  renderPitch();
+}
+
+function setTimerPreset(sec) {
+  stopPitchTimer();
+  state.timerPreset = sec;
+  state.timerLeft = sec;
+  renderTimer();
+}
+
+function togglePitchTimer() {
+  if (state.timerRunning) {
+    stopPitchTimer();
+  } else {
+    state.timerRunning = true;
+    timerHandle = setInterval(() => {
+      state.timerLeft -= 1;
+      renderTimer();
+    }, 1000);
+  }
+  renderTimer();
+}
+
+function stopPitchTimer() {
+  state.timerRunning = false;
+  if (timerHandle) {
+    clearInterval(timerHandle);
+    timerHandle = null;
+  }
+}
+
+function resetPitchTimer() {
+  stopPitchTimer();
+  state.timerLeft = state.timerPreset;
+  renderTimer();
+}
+
+function renderTimer() {
+  const u = UI[state.lang];
+  const el = document.getElementById("pitch-timer");
+  const st = document.getElementById("pitch-timer-status");
+  const btn = document.getElementById("btn-timer-start");
+  document.getElementById("timer-target-label").textContent = u.timerTarget(state.timerPreset);
+  document.getElementById("btn-timer-reset").textContent = u.reset;
+  btn.textContent = state.timerRunning ? u.pause : u.start;
+
+  const abs = Math.abs(state.timerLeft);
+  const m = Math.floor(abs / 60);
+  const s = abs % 60;
+  el.textContent = `${state.timerLeft < 0 ? "-" : ""}${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  el.classList.remove("wrap", "over");
+  if (state.timerLeft < 0) {
+    el.classList.add("over");
+    st.textContent = u.timerOver;
+  } else if (state.timerLeft <= 20 && state.timerRunning) {
+    el.classList.add("wrap");
+    st.textContent = u.timerWrap;
+  } else {
+    st.textContent = state.timerRunning ? u.timerRunning : u.timerReady;
+  }
+}
+
+function renderPitch() {
+  const u = UI[state.lang];
+  const L = state.lang;
+  document.getElementById("pitch-heading").textContent = u.pitchHeading;
+  document.getElementById("pitch-sub").textContent = u.pitchSub;
+  document.getElementById("mode-script").textContent = u.modeScript;
+  document.getElementById("mode-cues").textContent = u.modeCues;
+
+  const pills = document.getElementById("pitch-track-pills");
+  pills.innerHTML = DATA.pitches
+    .map((p) => `<button class="chip ${p.id === state.pitchId ? "active" : ""}" onclick="setPitchTrack('${p.id}')">${p.name[L]}</button>`)
+    .join("");
+
+  const cur = DATA.pitches.find((p) => p.id === state.pitchId) || DATA.pitches[0];
+  document.getElementById("pitch-target-roles").textContent = cur.target[L];
+  const box = document.getElementById("pitch-content");
+  if (state.pitchMode === "script") {
+    box.innerHTML = `<div class="script-body">${cur.script[L]}</div>`;
+  } else {
+    box.innerHTML = `<ul class="cue-list">${cur.cues[L].map((c) => `<li>${c}</li>`).join("")}</ul>`;
+  }
+  renderTimer();
+}
+
+/* --- 2. STAR BANK --- */
+function setStarFilter(t) {
+  state.starFilter = t;
+  renderStars();
+}
+
+function setStarConf(id, val) {
+  state.saved.starConf[id] = val;
+  saveStore();
+  renderStars();
+}
+
+function setStarNote(id, txt) {
+  state.saved.starNotes[id] = txt;
+  saveStore();
+}
+
+function renderStars() {
+  const u = UI[state.lang];
+  const L = state.lang;
+  document.getElementById("star-heading").textContent = u.starHeading;
+  document.getElementById("star-sub").textContent = u.starSub;
+
+  const filters = [
+    { id: "all", label: u.allTracks },
+    { id: "01", label: "01 General" },
+    { id: "02", label: "02 Marketing & CRM" },
+    { id: "03", label: "03 Perf & Pricing" },
+    { id: "04", label: "04 Consulting" },
+    { id: "05", label: "05 Business Analyst" },
+  ];
+  document.getElementById("star-filter-pills").innerHTML = filters
+    .map((f) => `<button class="chip ${f.id === state.starFilter ? "active" : ""}" onclick="setStarFilter('${f.id}')">${f.label}</button>`)
+    .join("");
+
+  const items = DATA.stars.filter((s) => state.starFilter === "all" || s.tracks.includes(state.starFilter));
+  document.getElementById("star-list").innerHTML = items
+    .map((s) => {
+      const conf = state.saved.starConf[s.id] || 0;
+      const note = (state.saved.starNotes[s.id] || "").replace(/"/g, "&quot;");
+      return `
+      <div class="card">
+        <div class="star-head">
+          <h3 class="star-title">${s.title[L]}</h3>
+          <div class="tag-list">${s.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
+        </div>
+        <div class="star-grid">
+          <div class="star-cell"><div class="star-letter">S — Situation</div><div>${s.s[L]}</div></div>
+          <div class="star-cell"><div class="star-letter">T — Task</div><div>${s.t[L]}</div></div>
+          <div class="star-cell"><div class="star-letter">A — Action</div><div>${s.a[L]}</div></div>
+          <div class="star-cell"><div class="star-letter">R — Result</div><div>${s.r[L]}</div></div>
+        </div>
+        <div style="font-size:0.88rem;color:var(--warn);font-weight:600;margin-bottom:10px;">${s.followup[L]}</div>
+        <div class="star-footer">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:0.85rem;font-weight:600;color:var(--muted);">${u.confidence}</span>
+            <div class="conf-stars">
+              ${[1, 2, 3, 4, 5].map((n) => `<button class="conf-btn ${conf === n ? "active" : ""}" onclick="setStarConf('${s.id}', ${n})">${n}</button>`).join("")}
+            </div>
+          </div>
+          <div style="flex:1;min-width:240px;">
+            <input type="text" value="${note}" placeholder="${u.notesPh}" oninput="setStarNote('${s.id}', this.value)" />
+          </div>
+        </div>
+      </div>`;
+    })
+    .join("");
+}
+
+/* --- 3. FLASHCARDS --- */
+let cardOrder = DATA.cards.map((_, i) => i);
+
+function getVisibleCards() {
+  return cardOrder.filter((idx) => {
+    const c = DATA.cards[idx];
+    if (state.flashCat !== "all" && c.cat !== state.flashCat) return false;
+    if (state.unmasteredOnly && state.saved.mastered[idx]) return false;
+    return true;
+  });
+}
+
+function setFlashCat(cat) {
+  state.flashCat = cat;
+  state.cardIdx = 0;
+  state.cardFlipped = false;
+  renderFlash();
+}
+
+function toggleUnmastered() {
+  state.unmasteredOnly = !state.unmasteredOnly;
+  state.cardIdx = 0;
+  state.cardFlipped = false;
+  document.getElementById("btn-unmastered-only").classList.toggle("active", state.unmasteredOnly);
+  renderFlash();
+}
+
+function shuffleCards() {
+  for (let i = cardOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cardOrder[i], cardOrder[j]] = [cardOrder[j], cardOrder[i]];
+  }
+  state.cardIdx = 0;
+  state.cardFlipped = false;
+  renderFlash();
+}
+
+function toggleFlip() {
+  state.cardFlipped = !state.cardFlipped;
+  renderFlash();
+}
+
+function nextCard() {
+  const list = getVisibleCards();
+  if (!list.length) return;
+  state.cardIdx = (state.cardIdx + 1) % list.length;
+  state.cardFlipped = false;
+  renderFlash();
+}
+
+function prevCard() {
+  const list = getVisibleCards();
+  if (!list.length) return;
+  state.cardIdx = (state.cardIdx - 1 + list.length) % list.length;
+  state.cardFlipped = false;
+  renderFlash();
+}
+
+function markCard(isMastered) {
+  const list = getVisibleCards();
+  if (!list.length) return;
+  const realIdx = list[state.cardIdx % list.length];
+  state.saved.mastered[realIdx] = isMastered;
+  saveStore();
+  renderTopLabels();
+  nextCard();
+}
+
+function renderFlash() {
+  const u = UI[state.lang];
+  const L = state.lang;
+  document.getElementById("flash-heading").textContent = u.flashHeading;
+  document.getElementById("flash-sub").textContent = u.flashSub;
+  document.getElementById("btn-unmastered-only").textContent = u.unmasteredOnly;
+  document.getElementById("btn-shuffle").textContent = u.shuffle;
+  document.getElementById("btn-prev-card").textContent = u.prev;
+  document.getElementById("btn-next-card").textContent = u.next;
+  document.getElementById("btn-review-card").textContent = u.review;
+  document.getElementById("btn-master-card").textContent = u.masteredBtn;
+
+  const cats = Object.keys(u.cats);
+  document.getElementById("flash-cat-pills").innerHTML = cats
+    .map((k) => `<button class="chip ${k === state.flashCat ? "active" : ""}" onclick="setFlashCat('${k}')">${u.cats[k]}</button>`)
+    .join("");
+
+  const list = getVisibleCards();
+  const box = document.getElementById("flash-card-box");
+  if (!list.length) {
+    box.innerHTML = `<div style="text-align:center;padding:40px;color:var(--muted);font-weight:600;">${u.emptyCards}</div>`;
+    return;
+  }
+
+  if (state.cardIdx >= list.length) state.cardIdx = 0;
+  const realIdx = list[state.cardIdx];
+  const card = DATA.cards[realIdx];
+  const mastered = !!state.saved.mastered[realIdx];
+
+  box.innerHTML = `
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="tag">${u.cats[card.cat]} · ${state.cardIdx + 1} / ${list.length}</span>
+        <span class="tag" style="${mastered ? "background:var(--accent-soft);color:var(--brand);" : ""}">${mastered ? u.masteredBtn : u.review}</span>
+      </div>
+      <div class="flash-q">${card.q[L]}</div>
+    </div>
+    ${
+      state.cardFlipped
+        ? `<div class="flash-answer-block">
+            <div class="flash-meta"><strong>${u.testing}</strong> ${card.testing[L]}</div>
+            <div class="flash-model">${card.a[L]}</div>
+            <div class="flash-trap"><strong>${u.trap}</strong> ${card.trap[L]}</div>
+          </div>`
+        : ""
+    }
+    <div style="margin-top:14px;">
+      <button class="btn btn-accent" onclick="toggleFlip()">${state.cardFlipped ? u.hide : u.reveal}</button>
+    </div>
+  `;
+}
+
+/* --- 4. MOCK SIMULATOR --- */
+function setMockTrack(t) {
+  state.mockTrack = t;
+  renderMock();
+}
+
+function startMock() {
+  if (mockTimerHandle) clearInterval(mockTimerHandle);
+  const pool = DATA.cards.filter((c) => state.mockTrack === "all" || c.cat === state.mockTrack || (state.mockTrack !== "hr" && c.cat === "gaps"));
+  const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 5);
+  state.mockSession = {
+    questions: shuffled,
+    idx: 0,
+    timeLeft: 90,
+    showModel: false,
+    notes: "",
+    scores: [],
+    r1: 3,
+    r2: 2,
+    r3: 2,
+    finished: false,
+  };
+  mockTimerHandle = setInterval(() => {
+    if (state.mockSession && !state.mockSession.finished && state.mockSession.timeLeft > 0) {
+      state.mockSession.timeLeft -= 1;
+      const el = document.getElementById("mock-timer-readout");
+      if (el) el.textContent = `${state.mockSession.timeLeft}s`;
+    }
+  }, 1000);
+  renderMock();
+}
+
+function toggleMockModel() {
+  if (!state.mockSession) return;
+  state.mockSession.showModel = !state.mockSession.showModel;
+  renderMock();
+}
+
+function updateRubric(k, v) {
+  if (!state.mockSession) return;
+  state.mockSession[k] = Number(v);
+}
+
+function submitMockQuestion() {
+  const s = state.mockSession;
+  if (!s) return;
+  const total = s.r1 + s.r2 + s.r3;
+  s.scores.push(total);
+  if (s.idx + 1 >= s.questions.length) {
+    s.finished = true;
+    if (mockTimerHandle) clearInterval(mockTimerHandle);
+    const avg = (s.scores.reduce((a, b) => a + b, 0) / s.scores.length).toFixed(1);
+    state.saved.mockHistory.unshift({
+      date: new Date().toISOString().slice(0, 10),
+      track: state.mockTrack,
+      score: avg,
+    });
+    state.saved.mockHistory = state.saved.mockHistory.slice(0, 10);
+    saveStore();
+  } else {
+    s.idx += 1;
+    s.timeLeft = 90;
+    s.showModel = false;
+    s.notes = "";
+    s.r1 = 3; s.r2 = 2; s.r3 = 2;
+  }
+  renderMock();
+}
+
+function renderMock() {
+  const u = UI[state.lang];
+  const L = state.lang;
+  document.getElementById("mock-heading").textContent = u.mockHeading;
+  document.getElementById("mock-sub").textContent = u.mockSub;
+  document.getElementById("btn-start-mock").textContent = u.startMock;
+
+  document.getElementById("mock-track-pills").innerHTML = Object.keys(u.mockTracks)
+    .map((k) => `<button class="chip ${k === state.mockTrack ? "active" : ""}" onclick="setMockTrack('${k}')">${u.mockTracks[k]}</button>`)
+    .join("");
+
+  const stage = document.getElementById("mock-stage");
+  const s = state.mockSession;
+  if (!s) {
+    stage.innerHTML = "";
+  } else if (s.finished) {
+    const avg = (s.scores.reduce((a, b) => a + b, 0) / s.scores.length).toFixed(1);
+    stage.innerHTML = `<div class="card"><h3 class="star-title">${u.mockDone(avg)}</h3></div>`;
+  } else {
+    const q = s.questions[s.idx];
+    const isLast = s.idx + 1 === s.questions.length;
+    stage.innerHTML = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span class="tag">${u.mockQ(s.idx + 1, s.questions.length)}</span>
+          <span class="stat-pill" id="mock-timer-readout">${s.timeLeft}s</span>
+        </div>
+        <div class="flash-q" style="font-size:1.2rem;">${q.q[L]}</div>
+        <textarea placeholder="${u.mockNotesPh}" oninput="state.mockSession.notes=this.value">${s.notes}</textarea>
+        <div style="margin-top:10px;">
+          <button class="btn" onclick="toggleMockModel()">${s.showModel ? u.hide : u.reveal}</button>
+        </div>
+        ${s.showModel ? `<div class="flash-model">${q.a[L]}</div>` : ""}
+        <div class="rubric-row">
+          <div class="rubric-box">
+            <label for="rubric-r1">${u.rubric1}</label>
+            <input id="rubric-r1" type="range" min="0" max="4" value="${s.r1}" onchange="updateRubric('r1', this.value)" style="width:100%;" />
+          </div>
+          <div class="rubric-box">
+            <label for="rubric-r2">${u.rubric2}</label>
+            <input id="rubric-r2" type="range" min="0" max="3" value="${s.r2}" onchange="updateRubric('r2', this.value)" style="width:100%;" />
+          </div>
+          <div class="rubric-box">
+            <label for="rubric-r3">${u.rubric3}</label>
+            <input id="rubric-r3" type="range" min="0" max="3" value="${s.r3}" onchange="updateRubric('r3', this.value)" style="width:100%;" />
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="submitMockQuestion()">${isLast ? u.finishMock : u.nextMock}</button>
+      </div>`;
+  }
+
+  const hBox = document.getElementById("mock-history-box");
+  if (state.saved.mockHistory.length) {
+    hBox.style.display = "block";
+    hBox.innerHTML = `<h3 class="star-title" style="margin-bottom:10px;">${u.historyTitle}</h3>` +
+      state.saved.mockHistory.map((h) => `<div style="font-size:0.9rem;padding:4px 0;border-bottom:1px solid var(--border);">${h.date} — <strong>${u.mockTracks[h.track] || h.track}</strong> : ${h.score} / 10</div>`).join("");
+  } else {
+    hBox.style.display = "none";
+  }
+}
+
+/* --- 5. CLOSING & CHECKLIST --- */
+function saveBrief() {
+  state.saved.brief = {
+    company: document.getElementById("brief-company").value,
+    cv: document.getElementById("brief-cv").value,
+    angles: document.getElementById("brief-angles").value,
+  };
+  saveStore();
+}
+
+function toggleCheck(id) {
+  state.saved.checklist[id] = !state.saved.checklist[id];
+  saveStore();
+  renderClosing();
+}
+
+function resetChecklist() {
+  state.saved.checklist = {};
+  saveStore();
+  renderClosing();
+}
+
+function renderClosing() {
+  const u = UI[state.lang];
+  const L = state.lang;
+  document.getElementById("brief-heading").textContent = u.briefHeading;
+  document.getElementById("brief-sub").textContent = u.briefSub;
+  document.getElementById("lbl-company").textContent = u.lblCompany;
+  document.getElementById("lbl-cv").textContent = u.lblCv;
+  document.getElementById("lbl-angles").textContent = u.lblAngles;
+  document.getElementById("check-heading").textContent = u.checkHeading;
+  document.getElementById("btn-reset-check").textContent = u.resetCheck;
+  document.getElementById("closing-heading").textContent = u.closingHeading;
+
+  document.getElementById("brief-company").value = state.saved.brief.company || "";
+  document.getElementById("brief-cv").value = state.saved.brief.cv || "";
+  document.getElementById("brief-angles").value = state.saved.brief.angles || "";
+
+  document.getElementById("checklist-items").innerHTML = DATA.checklist
+    .map((c) => {
+      const done = !!state.saved.checklist[c.id];
+      return `<label class="check-item ${done ? "done" : ""}">
+        <input type="checkbox" ${done ? "checked" : ""} onchange="toggleCheck('${c.id}')" />
+        <span>${c[L]}</span>
+      </label>`;
+    })
+    .join("");
+
+  document.getElementById("closing-grid").innerHTML = DATA.closing
+    .map((item) => `
+      <div class="star-cell">
+        <div class="star-letter">${item.role[L]}</div>
+        <div style="font-size:0.95rem;">${item.q[L]}</div>
+      </div>`)
+    .join("");
+}
+
+function renderAll() {
+  renderTopLabels();
+  renderPitch();
+  renderStars();
+  renderFlash();
+  renderMock();
+  renderClosing();
+}
+
+loadStore();
+renderAll();
+</script>
+</body>
+</html>
